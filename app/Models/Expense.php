@@ -15,11 +15,11 @@ class Expense extends Model
         'date_expense',
     ];
 
-    protected function user() {
+    public function user() {
         return $this->belongsTo(User::class, 'user_id');
     }
 
-    protected function details() {
+    public function details() {
         return $this->hasMany(DetailExpense::class);
     }
 }

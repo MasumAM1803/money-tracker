@@ -15,11 +15,11 @@ class Income extends Model
         'date_income'
     ];
 
-    protected function user() {
+    public function user() {
         return $this->belongsTo(User::class, 'user_id');
     }
 
-    protected function details() {
+    public function details() {
         return $this->hasMany(DetailIncome::class);
     }
 }

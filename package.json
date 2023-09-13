@@ -19,6 +19,7 @@
     },
     "dependencies": {
         "flowbite": "^1.8.1",
-        "preline": "^1.9.0"
+        "preline": "^1.9.0",
+        "vue3-easy-data-table": "^1.5.47"
     }
 }
