@@ -5,14 +5,15 @@ import VueTailwindDatepicker from "vue-tailwind-datepicker";
 import { Head, useForm } from "@inertiajs/vue3";
 import { ref } from "vue";
 
-let props = defineProps(["categories"]);
+let props = defineProps(["user_id", "categories"]);
 const dateValue = ref([]);
 const form = useForm({
   name: "",
   price: 0,
   category_id: "",
   date: "",
-  description: ""
+  description: "",
+  user_id: props.user_id,
 })
 
 const submit = () => {
@@ -38,6 +39,14 @@ const submit = () => {
         Add a new Expense
       </h2>
       <form @submit.prevent="submit">
+        <input
+            type="text"
+            name="user_id"
+            id="user_id"
+            class="hidden"
+            placeholder=""
+            v-model="form.user_id"
+          />
         <div class="relative z-0 w-full mb-6 group">
           <input
             type="text"

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ExpenseRequest;
 use App\Http\Resources\ExpenseResource;
+use App\Models\DetailExpense;
 use App\Models\Expense;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -36,12 +37,24 @@ class ExpenseController extends Controller
 
     public function store(ExpenseRequest $request)
     {
+        // $expenses = Expense::where('user_id', $request->user_id)->get()->toArray();
+        // $expenses_filtered = [];
+        // if (in_array($request->date, $expenses)) {
+        //     array_push($expenses_filtered, $expenses);
+        // }
         // Expense::create([
-        //     'total' => $request->name,
-        //     'user_id' => $request->user_id,
-        //     'date_income' => $request->date_income
+        //     'total' => $expenses->total + $request->price,
         // ]);
 
+        // DetailExpense::create([
+        //     'name' => $request->name,
+        //     'sub_total' => $request->price,
+        //     'category_id' => $request->category_id,
+        //     'date_expense' => $request->date,
+        //     'description' => $request->description
+        // ]);
+
+        // return $expenses_filtered;
         return $request;
         // return to_route('dashboard');
     }

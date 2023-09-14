@@ -13,7 +13,7 @@ class ExpenseRequest extends FormRequest
      */
     public function authorize()
     {
-        return false;
+        return true;
     }
 
     /**
@@ -25,9 +25,10 @@ class ExpenseRequest extends FormRequest
     {
         return [
             'name' => 'required|string|max:255',
-            'total' => 'required',
-            'user_id' => 'required|exists:App\Models\User,id',
-            'date_expense' => 'required'
+            'price' => 'required|numeric',
+            'category_id' => 'required|exists:App\Models\CategoryExpense,id',
+            'date' => 'required',
+            'description' => 'nullable|string',
         ];
     }
 }
