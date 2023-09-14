@@ -8,18 +8,58 @@ let props = defineProps([
   "sortType",
   "searchField",
   "dateFilter",
+  "routeName",
+  "categories",
 ]);
 
 // define date filter
 const dateFilter = ref("all");
+const yearFilter = ref("all");
+const monthFilter = ref("all");
+const dayFilter = ref("all");
+const categoryFilter = ref("all");
 const showDateFilter = ref(false);
+const searchValue = ref("");
 
 const filterOptions = computed(() => {
   const filterOptionsArray = [];
-  if (dateFilter.value !== "all") {
+  if (yearFilter.value !== "all") {
     filterOptionsArray.push({
       field: "date_expense",
-      criteria: dateFilter.value,
+      criteria: yearFilter.value,
+      comparison: (value, criteria) =>
+        value != null &&
+        criteria != null &&
+        typeof value === "string" &&
+        value.includes(`${criteria}`),
+    });
+  }
+  if (monthFilter.value !== "all") {
+    filterOptionsArray.push({
+      field: "date_expense",
+      criteria: monthFilter.value,
+      comparison: (value, criteria) =>
+        value != null &&
+        criteria != null &&
+        typeof value === "string" &&
+        value.includes(`${criteria}`),
+    });
+  }
+  if (dayFilter.value !== "all") {
+    filterOptionsArray.push({
+      field: "date_expense",
+      criteria: dayFilter.value,
+      comparison: (value, criteria) =>
+        value != null &&
+        criteria != null &&
+        typeof value === "string" &&
+        value.includes(`${criteria}`),
+    });
+  }
+  if (categoryFilter.value !== "all") {
+    filterOptionsArray.push({
+      field: "category_name",
+      criteria: categoryFilter.value,
       comparison: (value, criteria) =>
         value != null &&
         criteria != null &&
@@ -32,62 +72,152 @@ const filterOptions = computed(() => {
 </script>
 
 <template>
+  <div class="mb-6">
+    <div class="mb-4 flex items-center gap-6">
+      <a
+        :href="route(props.routeName.create)"
+        type="button"
+        class="md:px-5 px-3 py-2.5 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 rounded-lg text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+      >
+        Add
+      </a>
+      <div>
+        <label
+          for="search"
+          class="mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white"
+          >Search</label
+        >
+        <div class="relative">
+          <div
+            class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none"
+          >
+            <svg
+              class="w-4 h-4 text-gray-500 dark:text-gray-400"
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 20 20"
+            >
+              <path
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"
+              />
+            </svg>
+          </div>
+          <input
+            type="search"
+            id="search"
+            class="block w-full p-2 pl-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+            placeholder="Search"
+            v-model="searchValue"
+          />
+        </div>
+      </div>
+      <div class="w-fit">
+      <select
+        id="date_month"
+        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+        v-model="categoryFilter"
+        name="criteriaCategory"
+      >
+        <option value="all">Choose a Category</option>
+        <option
+          v-for="(date, index) in props.categories"
+          :key="index"
+          :value="date.name"
+        >
+          {{ date.name }}
+        </option>
+      </select>
+     </div>
+    </div>
+    <div class="flex items-center gap-6">
+     <div class="w-fit">
+      <label
+        for="date_year"
+        class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+        >Filter by Year</label
+      >
+      <select
+        id="date_year"
+        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+        v-model="yearFilter"
+        name="criteriaDate"
+      >
+        <option value="all">Choose a Year</option>
+        <option
+          v-for="(date, index) in props.dateFilter"
+          :key="index"
+          :value="date.year"
+        >
+          {{ date.year }}
+        </option>
+      </select>
+     </div>
+     <div class="w-fit">
+      <label
+        for="date_month"
+        class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+        >Filter by Month</label
+      >
+      <select
+        id="date_month"
+        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+        v-model="monthFilter"
+        name="criteriaDate"
+      >
+        <option value="all">Choose a Month</option>
+        <option
+          v-for="(date, index) in props.dateFilter"
+          :key="index"
+          :value="date.month"
+        >
+          {{ date.month }}
+        </option>
+      </select>
+     </div>
+     <div class="w-fit">
+      <label
+        for="date_month"
+        class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+        >Filter by Day</label
+      >
+      <select
+        id="date_month"
+        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+        v-model="dayFilter"
+        name="criteriaDate"
+      >
+        <option value="all">Choose a Day</option>
+        <option
+          v-for="(date, index) in props.dateFilter"
+          :key="index"
+          :value="date.day"
+        >
+          {{ date.day }}
+        </option>
+      </select>
+     </div>
+    </div>
+  </div>
   <easy-data-table
     border-cell
     buttons-pagination
     show-index
-    v-model:items-selected="itemsSelected"
+    header-text-direction="center"
     :headers="props.headers"
     :items="props.datas"
     :rows-per-page="props.rowsPerPage"
+    :search-field="props.searchField"
+    :search-value="searchValue"
+    :filter-options="filterOptions"
     :sort-by="sortBy"
     :sort-type="sortType"
-    :search-field="searchField"
-    :filter-options="filterOptions"
-    header-text-direction="center"
     multi-sort
   >
-    <template #header-date_expense="header">
-      <div>
-        <button
-          class="flex gap-2"
-          @click.stop="showDateFilter = !showDateFilter"
-        >
-          <svg
-            class="w-4 h-4 text-gray-800 dark:text-white"
-            aria-hidden="true"
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 20 18"
-          >
-            <path
-              stroke="currentColor"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="m2.133 2.6 5.856 6.9L8 14l4 3 .011-7.5 5.856-6.9a1 1 0 0 0-.804-1.6H2.937a1 1 0 0 0-.804 1.6Z"
-            />
-          </svg>
-          {{ header.text }}
-        </button>
-        <div class="w-fit absolute top-10" v-if="showDateFilter">
-          <select
-            class="bg-gray-50 border text-gray-900 text-sm focus:ring-blue-500 focus:border-blue-500 block w-fit p-1.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-            v-model="dateFilter"
-            name="criteriaDate"
-          >
-            <option value="all">All</option>
-            <option
-              v-for="(date, index) in props.dateFilter"
-              :key="index"
-              :value="date.year"
-            >
-              {{ date.year }}
-            </option>
-          </select>
-        </div>
-      </div>
-    </template>
     <template #item-operation="{ id }">
       <form
         method="GET"

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\CategoryExpense;
+use App\Models\DetailExpense;
 use App\Models\Expense;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -27,7 +28,7 @@ class TrackerController extends Controller
         ->where('u.id', $user_id)
         ->select('e.*', 
             'u.*', 
-            'de.name AS name_expenses', 'de.description AS description', 'de.sub_total AS sub_total',
+            'de.name AS name_expenses', 'de.description AS description', 'de.sub_total AS sub_total', 'de.date_expense AS date_expense',
             'ce.id AS category_id', 'ce.name AS category_name'
         )
         ->orderBy('e.date_expense', 'DESC')
@@ -39,14 +40,16 @@ class TrackerController extends Controller
         }
 
 
-        $date_expense = Expense::orderBy('date_expense', 'DESC')
+        $date_expense = DetailExpense::orderBy('date_expense', 'DESC')
             ->select('date_expense')
             ->get();
+
         $date_expense_filtered = [];
         foreach ($date_expense as $item) {
             $date = new Carbon( $item->date_expense );
             $item->date_expense = $date->format('d-M-Y');
-            $item->month = $date->format('m');
+            $item->day = $date->format('d');
+            $item->month = $date->format('M');
             $item->year = $date->format('Y');
 
             foreach ($expenses as $expense) {

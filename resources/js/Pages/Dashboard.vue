@@ -11,10 +11,18 @@ let props = defineProps([
   "date_expense",
   "date_expense_filtered",
 ]);
+
+let routeName = {
+    create: "tracker.create",
+    detail: "tracker.show",
+    edit: "tracker.edit",
+    destroy: "expenses.destroy",
+}
+
 const itemsSelected = ref([]);
 
 let headers = [
-  { text: "DATE", value: "date_expense" },
+  { text: "DATE", value: "date_expense", sortable: true },
   { text: "NAME", value: "name_expenses" },
   { text: "DESCRIPTION", value: "description" },
   { text: "SUB TOTAL", value: "sub_total", sortable: true },
@@ -22,7 +30,7 @@ let headers = [
   { text: "Operation", value: "operation", width: 40 },
 ];
 let rowsPerPage = 10;
-const searchField = ["title", "content", "categories.name"];
+const searchField = ["name_expenses", "category_name"];
 </script>
 
 <template>
@@ -36,18 +44,16 @@ const searchField = ["title", "content", "categories.name"];
     </template>
 
     <Container>
-      <div class="p-6 text-gray-900">You're logged in!</div>
-      <!-- <p v-for="(expense, index) in props.expenses" :key="index">
-        {{ expenses }}
-      </p> -->
-      <!-- {{  props.date_expense_filtered }} -->
       <ComplexDataTable
         :headers="headers"
         :datas="props.expenses"
-        :dateFilter="date_expense_filtered"
         :rowsPerPage="rowsPerPage"
+        :dateFilter="date_expense_filtered"
+        :categories="categories"
+        :searchField="searchField"
         :sortBy="sortBy"
         :sortType="sortType"
+        :routeName="routeName"
       />
     </Container>
   </AuthenticatedLayout>

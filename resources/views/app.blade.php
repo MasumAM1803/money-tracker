@@ -11,6 +11,7 @@
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
 
         <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/1.8.1/flowbite.min.css" rel="stylesheet" />
+        <link href="https://unpkg.com/vue3-easy-data-table/dist/style.css" rel="stylesheet">
 
         <!-- Scripts -->
         @routes

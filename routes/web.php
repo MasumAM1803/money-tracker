@@ -32,6 +32,11 @@ Route::get('/', function () {
 
 Route::middleware('auth', 'user-access:admin')->group(function () {
     Route::get('/dashboard', [TrackerController::class, 'index'])->name('dashboard');
+
+    // Route::get('/tracker', [TrackerController::class, 'index'])->name('tracker.index');
+    Route::get('/tracker/add', [TrackerController::class, 'create'])->name('tracker.create');
+    Route::get('/tracker/edit/{id}', [TrackerController::class, 'edit'])->name('tracker.edit');
+    Route::get('/tracker/detail/{id}', [TrackerController::class, 'show'])->name('tracker.show');
 });
 
 Route::middleware('auth', 'user-access:admin')->group(function () {
