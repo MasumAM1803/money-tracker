@@ -1,4 +1,5 @@
 const defaultTheme = require('tailwindcss/defaultTheme');
+const colors = require("tailwindcss/colors");
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
@@ -8,7 +9,8 @@ module.exports = {
         './resources/views/**/*.blade.php',
         './resources/js/**/*.vue',
         'node_modules/preline/dist/*.js',
-        "./node_modules/flowbite/**/*.js",
+        './node_modules/flowbite/**/*.js',
+        './node_modules/vue-tailwind-datepicker/**/*.js'
     ],
 
     theme: {
@@ -16,6 +18,10 @@ module.exports = {
             fontFamily: {
                 sans: ['Figtree', ...defaultTheme.fontFamily.sans],
             },
+            colors: {
+                "vtd-primary": colors.sky, // Light mode Datepicker color
+                "vtd-secondary": colors.gray, // Dark mode Datepicker color
+              },
         },
         screens: {
             '3xs': '240px',

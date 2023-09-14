@@ -66,15 +66,17 @@ class TrackerController extends Controller
         return Inertia::render('Dashboard', compact('expenses', 'categories', 'date_expense', 'date_expense_filtered'));
     }
 
-    public function create() {
-        return Inertia::render('Tracker/Add');
+    public function createExpense() {
+        $categories = CategoryExpense::orderBy('name', 'ASC')->get();
+
+        return Inertia::render('Tracker/Expense/Create', compact('categories'));
     }
 
-    public function edit() {
-        return Inertia::render('Tracker/Edit');
+    public function editExpense() {
+        return Inertia::render('Tracker/Expense/Edit');
     }
 
-    public function show() {
-        return Inertia::render('Tracker/Detail');
+    public function showExpense() {
+        return Inertia::render('Tracker/Expense/Detail');
     }
 }

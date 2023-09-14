@@ -15,20 +15,15 @@ class ExpenseController extends Controller
 
     public function index()
     {
-        $user_id = 6;
+        $user_id = 1;
 
-        $expenses = Expense::join('users', 'expenses.user_id', 'users.id')
-        ->join('detail_expenses', 'expenses.id', 'detail_expenses.expense_id')
-        ->where('users.id', $user_id)
+        $expenses = DB::table('expenses AS e')
+        ->join('users AS u', 'e.user_id', 'u.id')
+        ->join('detail_expenses AS de', 'expenses.id', 'de.expense_id')
+        ->join('category_expenses AS ce', 'de.category_id', 'ce.id')
+        ->where('u.id', $user_id)
+        ->select('e.name AS bor', 'u.*', 'de.name AS name_expenses', 'ce.name AS category_name')
         ->get();
-
-        // $expenses = DB::table('expenses AS e')
-        // ->join('users AS u', 'e.user_id', 'u.id')
-        // ->join('detail_expenses AS de', 'expenses.id', 'de.expense_id')
-        // ->join('category_expenses AS ce', 'de.category_id', 'ce.id')
-        // ->where('u.id', $user_id)
-        // ->select('e.name AS bor', 'u.*', 'de.name AS name_expenses', 'ce.name AS category_name')
-        // ->get();
 
         return ExpenseResource::collection($expenses);
     }
@@ -41,11 +36,14 @@ class ExpenseController extends Controller
 
     public function store(ExpenseRequest $request)
     {
-        Expense::create([
-            'total' => $request->name,
-            'user_id' => $request->user_id,
-            'date_income' => $request->date_income
-        ]);
+        // Expense::create([
+        //     'total' => $request->name,
+        //     'user_id' => $request->user_id,
+        //     'date_income' => $request->date_income
+        // ]);
+
+        return $request;
+        // return to_route('dashboard');
     }
 
     public function update(ExpenseRequest $request, $id)

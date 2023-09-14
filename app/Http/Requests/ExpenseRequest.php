@@ -24,6 +24,7 @@ class ExpenseRequest extends FormRequest
     public function rules()
     {
         return [
+            'name' => 'required|string|max:255',
             'total' => 'required',
             'user_id' => 'required|exists:App\Models\User,id',
             'date_expense' => 'required'

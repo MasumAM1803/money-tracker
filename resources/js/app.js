@@ -9,6 +9,7 @@ import { createInertiaApp } from '@inertiajs/vue3';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { ZiggyVue } from '../../vendor/tightenco/ziggy/dist/vue.m';
 import Vue3EasyDataTable from 'vue3-easy-data-table';
+import VueTailwindDatepicker from 'vue-tailwind-datepicker';
 
 const appName = window.document.getElementsByTagName('title')[0]?.innerText || 'Money Tracker';
 
@@ -21,6 +22,7 @@ createInertiaApp({
         VueApp.component('EasyDataTable', Vue3EasyDataTable);
         return VueApp.use(plugin)
             .use(ZiggyVue, Ziggy)
+            .use(VueTailwindDatepicker)
             .mount(el);
     },
     progress: {

@@ -13,9 +13,9 @@ let props = defineProps([
 ]);
 
 let routeName = {
-    create: "tracker.create",
-    detail: "tracker.show",
-    edit: "tracker.edit",
+    create: "expenses.create",
+    detail: "expenses.show",
+    edit: "expenses.edit",
     destroy: "expenses.destroy",
 }
 
