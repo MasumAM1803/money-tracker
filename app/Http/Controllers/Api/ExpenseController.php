@@ -7,6 +7,7 @@ use App\Http\Requests\ExpenseRequest;
 use App\Http\Resources\ExpenseResource;
 use App\Models\DetailExpense;
 use App\Models\Expense;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -37,8 +38,55 @@ class ExpenseController extends Controller
 
     public function store(ExpenseRequest $request)
     {
-        // $expenses = Expense::where('user_id', $request->user_id)->get()->toArray();
+        // Logic Store to Expense DB
         // $expenses_filtered = [];
+        $dateInput = strtotime($request->date);
+        $dateInput = date('M-Y', $dateInput);
+        
+        $expenses = Expense::where('user_id', $request->user_id)->get();
+        $count_data = Expense::get()->count($expenses);
+
+        foreach ($expenses as $item) {
+            $date = new Carbon($item->date_expense);
+            $item->date = $date->format('M-Y');
+            if ($item->date == $dateInput) {
+                // array_push($expenses_filtered, $item);
+
+                // Update table Expense
+                Expense::find($item->id)->update([
+                    'total' => $item->total + $request->price
+                ]);
+
+                // Store table DetailExpense
+                DetailExpense::create([
+                    'name' => $request->name,
+                    'sub_total' => $request->price,
+                    'category_id' => $request->category_id,
+                    'expense_id' => $item->id,
+                    'date_expense' => $request->date,
+                    'description' => $request->description
+                ]);
+            } else {
+                Expense::create([
+                    'total' => $request->price,
+                    'user_id' => $request->user_id,
+                    'date_expense' => $request->date,
+                ]);
+
+                DetailExpense::create([
+                    'name' => $request->name,
+                    'sub_total' => $request->price,
+                    'category_id' => $request->category_id,
+                    'expense_id' => $count_data + 1,
+                    'date_expense' => $request->date,
+                    'description' => $request->description
+                ]);
+
+                break;
+            }
+        }
+        
+
         // if (in_array($request->date, $expenses)) {
         //     array_push($expenses_filtered, $expenses);
         // }
@@ -53,8 +101,8 @@ class ExpenseController extends Controller
         //     'date_expense' => $request->date,
         //     'description' => $request->description
         // ]);
-
-        // return $expenses_filtered;
+        
+        // return $count_data;
         return $request;
         // return to_route('dashboard');
     }
