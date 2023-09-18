@@ -1,8 +1,6 @@
 <script setup>
 import ApplicationLogo from "@/Components/ApplicationLogo.vue";
 import NavLink from "@/Components/Navbar/Navlink/NavLink.vue";
-import MegaMenu from "./MegaMenu/MegaMenu.vue";
-import DropdownLink from "@/Components/Dropdown/DropdownLink.vue";
 </script>
 
 <template>
@@ -18,7 +16,7 @@ import DropdownLink from "@/Components/Dropdown/DropdownLink.vue";
           class="flex-none text-xl font-semibold dark:text-white"
           :href="route('home')"
         >
-          <ApplicationLogo class="h-8" />
+          <ApplicationLogo class="h-10" />
         </NavLink>
         <div class="sm:hidden">
           <button

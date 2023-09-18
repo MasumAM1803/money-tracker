@@ -1,7 +1,6 @@
 <script setup>
 import ApplicationLogo from "@/Components/ApplicationLogo.vue";
 import NavLink from "@/Components/Navbar/Navlink/NavLink.vue";
-import MegaMenu from "./MegaMenu/MegaMenu.vue";
 import ProfileMenu from "./Partials/ProfileMenu.vue"
 </script>
 
@@ -18,7 +17,7 @@ import ProfileMenu from "./Partials/ProfileMenu.vue"
           class="flex-none text-xl font-semibold dark:text-white"
           :href="route('dashboard')"
         >
-          <ApplicationLogo class="h-8" />
+          <ApplicationLogo class="h-10" />
         </NavLink>
         <div class="sm:hidden">
           <button
