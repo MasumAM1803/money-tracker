@@ -19,8 +19,6 @@ let routeName = {
     destroy: "expenses.destroy",
 }
 
-const itemsSelected = ref([]);
-
 let headers = [
   { text: "DATE", value: "date_expense", sortable: true },
   { text: "NAME", value: "name_expenses" },
@@ -51,8 +49,6 @@ const searchField = ["name_expenses", "category_name"];
         :dateFilter="date_expense_filtered"
         :categories="categories"
         :searchField="searchField"
-        :sortBy="sortBy"
-        :sortType="sortType"
         :routeName="routeName"
       />
     </Container>
