@@ -16,7 +16,7 @@ import ProfileMenu from "./Partials/ProfileMenu.vue"
       <div class="flex items-center justify-between">
         <NavLink
           class="flex-none text-xl font-semibold dark:text-white"
-          href="#"
+          :href="route('dashboard')"
         >
           <ApplicationLogo class="h-8" />
         </NavLink>
@@ -64,26 +64,16 @@ import ProfileMenu from "./Partials/ProfileMenu.vue"
           <NavLink
             :href="route('dashboard')"
             :active="route().current('dashboard')"
-            >Home</NavLink
+            >Dashboard</NavLink
           >
           <NavLink
             class="font-medium text-gray-600 hover:text-gray-400 dark:text-gray-400 dark:hover:text-gray-500"
-            href="#"
-            >Product</NavLink
-          >
-          <MegaMenu />
-          <NavLink
-            class="font-medium text-gray-600 hover:text-gray-400 dark:text-gray-400 dark:hover:text-gray-500"
-            href="#"
-            >About</NavLink
-          >
-          <NavLink
-            class="font-medium text-gray-600 hover:text-gray-400 dark:text-gray-400 dark:hover:text-gray-500"
-            href="#"
-            >Contact</NavLink
+            :href="route('future-feature')"
+            :active="route().current('future-feature')"
+            >Target</NavLink
           >
           <div
-            class="hs-dropdown [--strategy:static] sm:[--strategy:fixed] [--adaptive:none]"
+            class="hs-dropdown [--strategy:static] sm:[--strategy:fixed] [--adaptive:none] px-1"
           >
             <button
               id="hs-mega-menu-basic-dr"

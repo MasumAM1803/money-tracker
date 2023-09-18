@@ -8,9 +8,13 @@ import ListSocialMedia from "@/Components/List/ListSocialMedia.vue"
       <div class="flex items-center justify-between">
         <span class="text-sm sm:text-center"
           >© 2023
-          | name of company
+          | Money Tracker
         </span>
-        <ListSocialMedia />
+        <!-- <ListSocialMedia /> -->
+        <span class="text-sm sm:text-center">
+          by
+          <a href="https://masumam.site/" target="_blank" class="text-blue-700">masumam</a>
+        </span>
       </div>
     </div>
   </footer>

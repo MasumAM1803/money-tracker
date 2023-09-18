@@ -72,8 +72,8 @@ const filterOptions = computed(() => {
 </script>
 
 <template>
-  <div class="mb-6">
-    <div class="mb-4 flex items-center gap-6">
+  <div class="grid lg:grid-cols-2 gap-6 content-end mb-6">
+    <div class="md:mb-0 mb-4 flex items-end gap-6">
       <a
         :href="route(props.routeName.create)"
         type="button"
@@ -81,7 +81,7 @@ const filterOptions = computed(() => {
       >
         Add
       </a>
-      <div>
+      <div class="grow">
         <label
           for="search"
           class="mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white"
@@ -110,97 +110,102 @@ const filterOptions = computed(() => {
           <input
             type="search"
             id="search"
-            class="block w-full p-2 pl-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+            class="block w-full p-2.5 pl-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-white focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
             placeholder="Search"
             v-model="searchValue"
           />
         </div>
       </div>
       <div class="w-fit">
-      <select
-        id="date_month"
-        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-        v-model="categoryFilter"
-        name="criteriaCategory"
-      >
-        <option value="all">Choose a Category</option>
-        <option
-          v-for="(date, index) in props.categories"
-          :key="index"
-          :value="date.name"
+        <label
+          for="date_year"
+          class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+          >Filter by Category</label
         >
-          {{ date.name }}
-        </option>
-      </select>
-     </div>
+        <select
+          id="date_month"
+          class="bg-white border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+          v-model="categoryFilter"
+          name="criteriaCategory"
+        >
+          <option value="all">Choose a Category</option>
+          <option
+            v-for="(date, index) in props.categories"
+            :key="index"
+            :value="date.name"
+          >
+            {{ date.name }}
+          </option>
+        </select>
+      </div>
     </div>
-    <div class="flex items-center gap-6">
-     <div class="w-fit">
-      <label
-        for="date_year"
-        class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
-        >Filter by Year</label
-      >
-      <select
-        id="date_year"
-        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-        v-model="yearFilter"
-        name="criteriaDate"
-      >
-        <option value="all">Choose a Year</option>
-        <option
-          v-for="(date, index) in props.dateFilter"
-          :key="index"
-          :value="date.year"
+    <div class="lg:justify-self-end flex items-center gap-6">
+      <div class="w-fit">
+        <label
+          for="date_year"
+          class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+          >Filter by Year</label
         >
-          {{ date.year }}
-        </option>
-      </select>
-     </div>
-     <div class="w-fit">
-      <label
-        for="date_month"
-        class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
-        >Filter by Month</label
-      >
-      <select
-        id="date_month"
-        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-        v-model="monthFilter"
-        name="criteriaDate"
-      >
-        <option value="all">Choose a Month</option>
-        <option
-          v-for="(date, index) in props.dateFilter"
-          :key="index"
-          :value="date.month"
+        <select
+          id="date_year"
+          class="bg-white border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+          v-model="yearFilter"
+          name="criteriaDate"
         >
-          {{ date.month }}
-        </option>
-      </select>
-     </div>
-     <div class="w-fit">
-      <label
-        for="date_month"
-        class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
-        >Filter by Day</label
-      >
-      <select
-        id="date_month"
-        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-        v-model="dayFilter"
-        name="criteriaDate"
-      >
-        <option value="all">Choose a Day</option>
-        <option
-          v-for="(date, index) in props.dateFilter"
-          :key="index"
-          :value="date.day"
+          <option value="all">Choose a Year</option>
+          <option
+            v-for="(date, index) in props.dateFilter"
+            :key="index"
+            :value="date.year"
+          >
+            {{ date.year }}
+          </option>
+        </select>
+      </div>
+      <div class="w-fit">
+        <label
+          for="date_month"
+          class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+          >Filter by Month</label
         >
-          {{ date.day }}
-        </option>
-      </select>
-     </div>
+        <select
+          id="date_month"
+          class="bg-white border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+          v-model="monthFilter"
+          name="criteriaDate"
+        >
+          <option value="all">Choose a Month</option>
+          <option
+            v-for="(date, index) in props.dateFilter"
+            :key="index"
+            :value="date.month"
+          >
+            {{ date.month }}
+          </option>
+        </select>
+      </div>
+      <div class="w-fit">
+        <label
+          for="date_month"
+          class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+          >Filter by Day</label
+        >
+        <select
+          id="date_month"
+          class="bg-white border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+          v-model="dayFilter"
+          name="criteriaDate"
+        >
+          <option value="all">Choose a Day</option>
+          <option
+            v-for="(date, index) in props.dateFilter"
+            :key="index"
+            :value="date.day"
+          >
+            {{ date.day }}
+          </option>
+        </select>
+      </div>
     </div>
   </div>
   <easy-data-table

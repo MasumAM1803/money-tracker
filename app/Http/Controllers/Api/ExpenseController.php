@@ -39,16 +39,19 @@ class ExpenseController extends Controller
     public function store(ExpenseRequest $request)
     {
         // Logic Store to Expense DB
-        // $expenses_filtered = [];
+        $expenses_filtered = [];
+        // $type_data = null;
+        
         $dateInput = strtotime($request->date);
         $dateInput = date('M-Y', $dateInput);
         
         $expenses = Expense::where('user_id', $request->user_id)->get();
-        $count_data = Expense::get()->count($expenses);
+        $count_data = Expense::get()->count();
 
         foreach ($expenses as $item) {
             $date = new Carbon($item->date_expense);
             $item->date = $date->format('M-Y');
+            // $date_formatted = $date->format('M-Y');
             if ($item->date == $dateInput) {
                 // array_push($expenses_filtered, $item);
 
@@ -82,27 +85,12 @@ class ExpenseController extends Controller
                     'description' => $request->description
                 ]);
 
-                break;
+                // break;
             }
         }
         
-
-        // if (in_array($request->date, $expenses)) {
-        //     array_push($expenses_filtered, $expenses);
-        // }
-        // Expense::create([
-        //     'total' => $expenses->total + $request->price,
-        // ]);
-
-        // DetailExpense::create([
-        //     'name' => $request->name,
-        //     'sub_total' => $request->price,
-        //     'category_id' => $request->category_id,
-        //     'date_expense' => $request->date,
-        //     'description' => $request->description
-        // ]);
-        
-        // return $count_data;
+        // return gettype($type_data);
+        // return $expenses_filtered;
         return $request;
         // return to_route('dashboard');
     }

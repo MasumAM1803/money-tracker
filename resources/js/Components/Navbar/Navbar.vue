@@ -7,7 +7,7 @@ import DropdownLink from "@/Components/Dropdown/DropdownLink.vue";
 
 <template>
   <header
-    class="relative flex flex-wrap sm:justify-start sm:flex-nowrap z-50 w-full bg-white text-sm py-4 dark:bg-gray-800"
+    class="fixed w-full z-20 top-0 left-0 flex flex-wrap sm:justify-start sm:flex-nowrap bg-white text-sm py-4 dark:bg-gray-800"
   >
     <nav
       class="max-w-[85rem] w-full mx-auto px-4 sm:flex sm:items-center sm:justify-between"
@@ -16,7 +16,7 @@ import DropdownLink from "@/Components/Dropdown/DropdownLink.vue";
       <div class="flex items-center justify-between">
         <NavLink
           class="flex-none text-xl font-semibold dark:text-white"
-          href="#"
+          :href="route('home')"
         >
           <ApplicationLogo class="h-8" />
         </NavLink>
@@ -62,25 +62,14 @@ import DropdownLink from "@/Components/Dropdown/DropdownLink.vue";
           class="flex flex-col gap-5 mt-5 sm:flex-row sm:items-center sm:justify-end sm:mt-0 sm:pl-5"
         >
           <NavLink
-            :href="route('dashboard')"
-            :active="route().current('dashboard')"
-            >Home</NavLink
+            class="font-medium text-gray-600 hover:text-gray-400 dark:text-gray-400 dark:hover:text-gray-500"
+            :href="route('login')"
+            >Login</NavLink
           >
           <NavLink
             class="font-medium text-gray-600 hover:text-gray-400 dark:text-gray-400 dark:hover:text-gray-500"
-            href="#"
-            >Product</NavLink
-          >
-          <MegaMenu />
-          <NavLink
-            class="font-medium text-gray-600 hover:text-gray-400 dark:text-gray-400 dark:hover:text-gray-500"
-            href="#"
-            >About</NavLink
-          >
-          <NavLink
-            class="font-medium text-gray-600 hover:text-gray-400 dark:text-gray-400 dark:hover:text-gray-500"
-            href="#"
-            >Contact</NavLink
+            :href="route('register')"
+            >Register</NavLink
           >
         </div>
       </div>
