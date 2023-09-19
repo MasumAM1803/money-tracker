@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\CategoryExpense;
+use App\Models\CategoryIncome;
 use App\Models\DetailExpense;
+use App\Models\DetailIncome;
 use App\Models\Expense;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -13,40 +15,42 @@ use Inertia\Inertia;
 
 class TrackerController extends Controller
 {
-    public function index() {
+    public function index()
+    {
         $user_id = Auth::id();
 
-        // $expenses = Expense::join('users', 'expenses.user_id', 'users.id')
-        // ->join('detail_expenses', 'expenses.id', 'detail_expenses.expense_id')
-        // ->where('users.id', $user_id)
-        // ->get();
-
+        // EXPENSES SECTION
         $expenses = DB::table('expenses AS e')
-        ->join('users AS u', 'e.user_id', 'u.id')
-        ->join('detail_expenses AS de', 'e.id', 'de.expense_id')
-        ->join('category_expenses AS ce', 'de.category_id', 'ce.id')
-        ->where('u.id', $user_id)
-        ->select('e.*', 
-            'u.*', 
-            'de.name AS name_expenses', 'de.description AS description', 'de.sub_total AS sub_total', 'de.date_expense AS date_expense',
-            'ce.id AS category_id', 'ce.name AS category_name'
-        )
-        ->orderBy('e.date_expense', 'DESC')
-        ->get();
-
-        foreach ($expenses as $item) {
-            $date = new Carbon( $item->date_expense );
-            $item->date_expense = $date->format('d-M-Y');
-        }
-
+            ->join('users AS u', 'e.user_id', 'u.id')
+            ->join('detail_expenses AS de', 'e.id', 'de.expense_id')
+            ->join('category_expenses AS ce', 'de.category_id', 'ce.id')
+            ->where('u.id', $user_id)
+            ->select(
+                'e.*',
+                'u.*',
+                'de.name AS name_expenses',
+                'de.description AS description',
+                'de.sub_total AS sub_total',
+                'de.date_expense AS date_expense',
+                'ce.id AS category_id',
+                'ce.name AS category_name'
+            )
+            ->orderBy('e.date_expense', 'DESC')
+            ->get();
 
         $date_expense = DetailExpense::orderBy('date_expense', 'DESC')
             ->select('date_expense')
             ->get();
-
         $date_expense_filtered = [];
+        $category_expenses = CategoryExpense::orderBy('name', 'ASC')->get();
+
+        foreach ($expenses as $item) {
+            $date = new Carbon($item->date_expense);
+            $item->date_expense = $date->format('d-M-Y');
+        }
+
         foreach ($date_expense as $item) {
-            $date = new Carbon( $item->date_expense );
+            $date = new Carbon($item->date_expense);
             $item->date_expense = $date->format('d-M-Y');
             $item->day = $date->format('d');
             $item->month = $date->format('M');
@@ -61,25 +65,80 @@ class TrackerController extends Controller
             }
         }
 
-        $categories = CategoryExpense::orderBy('name', 'ASC')->get();
-        
-        return Inertia::render('Dashboard', compact('expenses', 'categories', 'date_expense', 'date_expense_filtered'));
+        // INCOMES SECTION
+        $incomes = DB::table('incomes AS i')
+            ->join('users AS u', 'i.user_id', 'u.id')
+            ->join('detail_incomes AS di', 'i.id', 'di.income_id')
+            ->join('category_incomes AS ci', 'di.category_id', 'ci.id')
+            ->where('u.id', $user_id)
+            ->select(
+                'i.*',
+                'u.*',
+                'di.name AS name_incomes',
+                'di.description AS description',
+                'di.sub_total AS sub_total',
+                'di.date_income AS date_income',
+                'ci.id AS category_id',
+                'ci.name AS category_name'
+            )
+            ->orderBy('i.date_income', 'DESC')
+            ->get();
+
+        $date_income = DetailIncome::orderBy('date_income', 'DESC')
+            ->select('date_income')
+            ->get();
+        $date_income_filtered = [];
+        $category_incomes = CategoryIncome::orderBy('name', 'ASC')->get();
+
+        foreach ($incomes as $item) {
+            $date = new Carbon($item->date_income);
+            $item->date_income = $date->format('d-M-Y');
+        }
+
+        foreach ($date_income as $item) {
+            $date = new Carbon($item->date_income);
+            $item->date_income = $date->format('d-M-Y');
+            $item->day = $date->format('d');
+            $item->month = $date->format('M');
+            $item->year = $date->format('Y');
+
+            foreach ($incomes as $income) {
+                if ($income->date_income == $item->date_income) {
+                    if (!in_array($item, $date_income_filtered,)) {
+                        array_push($date_income_filtered, $item);
+                    }
+                }
+            }
+        }
+
+        return Inertia::render('Dashboard', compact('expenses', 
+            'category_expenses', 
+            'date_expense', 
+            'date_expense_filtered',
+            'incomes',
+            'category_incomes', 
+            'date_income', 
+            'date_income_filtered',
+        ));
     }
 
-    public function createExpense() {
+    public function createExpense()
+    {
         $user_id = Auth::id();
         $categories = CategoryExpense::orderBy('name', 'ASC')->get();
 
         return Inertia::render('Tracker/Expense/Create', compact('user_id', 'categories'));
     }
 
-    public function editExpense() {
+    public function editExpense()
+    {
         $categories = CategoryExpense::orderBy('name', 'ASC')->get();
 
         return Inertia::render('Tracker/Expense/Edit', compact('categories'));
     }
 
-    public function showExpense() {
+    public function showExpense()
+    {
         return Inertia::render('Tracker/Expense/Detail');
     }
 }

@@ -10,6 +10,7 @@ let props = defineProps([
   "dateFilter",
   "routeName",
   "categories",
+  "filterField",
 ]);
 
 // define date filter
@@ -25,7 +26,7 @@ const filterOptions = computed(() => {
   const filterOptionsArray = [];
   if (yearFilter.value !== "all") {
     filterOptionsArray.push({
-      field: "date_expense",
+      field: props.filterField.date,
       criteria: yearFilter.value,
       comparison: (value, criteria) =>
         value != null &&
@@ -36,7 +37,7 @@ const filterOptions = computed(() => {
   }
   if (monthFilter.value !== "all") {
     filterOptionsArray.push({
-      field: "date_expense",
+      field: props.filterField.date,
       criteria: monthFilter.value,
       comparison: (value, criteria) =>
         value != null &&
@@ -47,7 +48,7 @@ const filterOptions = computed(() => {
   }
   if (dayFilter.value !== "all") {
     filterOptionsArray.push({
-      field: "date_expense",
+      field: props.filterField.date,
       criteria: dayFilter.value,
       comparison: (value, criteria) =>
         value != null &&

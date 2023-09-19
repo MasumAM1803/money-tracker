@@ -7,19 +7,32 @@ import ComplexDataTable from "@/Components/DataTable/ComplexDataTable.vue";
 
 let props = defineProps([
   "expenses",
-  "categories",
+  "category_expenses",
   "date_expense",
   "date_expense_filtered",
+  "incomes",
+  "category_incomes",
+  "date_income",
+  "date_income_filtered",
 ]);
 
-let routeName = {
+let rowsPerPage = 10;
+
+let routeNameExpense = {
   create: "expenses.create",
   detail: "expenses.show",
   edit: "expenses.edit",
   destroy: "expenses.destroy",
 };
 
-let headers = [
+let routeNameIncome = {
+  create: "expenses.create",
+  detail: "expenses.show",
+  edit: "expenses.edit",
+  destroy: "expenses.destroy",
+};
+
+let headerExpenses = [
   { text: "DATE", value: "date_expense", sortable: true },
   { text: "NAME", value: "name_expenses" },
   { text: "DESCRIPTION", value: "description" },
@@ -27,8 +40,26 @@ let headers = [
   { text: "CATEGORY", value: "category_name" },
   { text: "Operation", value: "operation", width: 40 },
 ];
-let rowsPerPage = 10;
-const searchField = ["name_expenses", "category_name"];
+
+let headerIncomes = [
+  { text: "DATE", value: "date_income", sortable: true },
+  { text: "NAME", value: "name_incomes" },
+  { text: "DESCRIPTION", value: "description" },
+  { text: "SUB TOTAL", value: "sub_total", sortable: true },
+  { text: "CATEGORY", value: "category_name" },
+  { text: "Operation", value: "operation", width: 40 },
+];
+
+const searchFieldExpense = ["name_expenses", "category_name"];
+const searchFieldIncome = ["name_incomes", "category_name"];
+
+const filterFieldExpense = {
+  date: "date_expense",
+};
+
+const filterFieldIncome = {
+  date: "date_income",
+};
 </script>
 
 <template>
@@ -98,20 +129,21 @@ const searchField = ["name_expenses", "category_name"];
       </div>
 
       <!-- TABS CONTENT -->
-      <div class="mt-3">
+      <div class="mt-8">
         <div
           id="tabs-with-icons-1"
           role="tabpanel"
           aria-labelledby="tabs-with-icons-item-1"
         >
           <ComplexDataTable
-            :headers="headers"
+            :headers="headerExpenses"
             :datas="props.expenses"
             :rowsPerPage="rowsPerPage"
             :dateFilter="date_expense_filtered"
-            :categories="categories"
-            :searchField="searchField"
-            :routeName="routeName"
+            :categories="category_expenses"
+            :searchField="searchFieldExpense"
+            :routeName="routeNameExpense"
+            :filterField="filterFieldExpense"
           />
         </div>
         <div
@@ -120,13 +152,16 @@ const searchField = ["name_expenses", "category_name"];
           role="tabpanel"
           aria-labelledby="tabs-with-icons-item-2"
         >
-          <p class="text-gray-500 dark:text-gray-400">
-            This is the
-            <em class="font-semibold text-gray-800 dark:text-gray-200"
-              >second</em
-            >
-            item's tab body.
-          </p>
+          <ComplexDataTable
+            :headers="headerIncomes"
+            :datas="props.incomes"
+            :rowsPerPage="rowsPerPage"
+            :dateFilter="date_income_filtered"
+            :categories="category_incomes"
+            :searchField="searchFieldIncome"
+            :routeName="routeNameIncome"
+            :filterField="filterFieldIncome"
+          />
         </div>
       </div>
     </Container>

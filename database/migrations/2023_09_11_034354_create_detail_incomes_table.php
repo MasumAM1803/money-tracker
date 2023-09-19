@@ -20,6 +20,7 @@ return new class extends Migration
             $table->float('sub_total')->default(0);
             $table->tinyInteger('category_id');
             $table->tinyInteger('income_id');
+            $table->dateTime('date_income');
             $table->timestamps();
         });
     }
