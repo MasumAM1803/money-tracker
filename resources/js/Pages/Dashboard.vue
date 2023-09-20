@@ -2,7 +2,7 @@
 import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout.vue";
 import Container from "@/Components/Container/Container.vue";
 import ComplexDataTable from "@/Components/DataTable/ComplexDataTable.vue";
-import BarChart from "@/Components/Chart/BarChart.vue"
+import BarChart from "@/Components/Chart/BarChart.vue";
 import { Head } from "@inertiajs/vue3";
 import { ref } from "vue";
 
@@ -17,6 +17,21 @@ let props = defineProps([
   "date_income_filtered",
 ]);
 
+function rupiahConverting(val) {
+  return val.toString().replace(/(\d)(?=(\d{3})+(?:\.\d+)?$)/g, "$1.");
+}
+
+// Variable for Chart
+let profitt = 50000000;
+let incomess = 5000000;
+let expensess = 2000000;
+let profit = rupiahConverting(profitt);
+let incomes = rupiahConverting(incomess);
+let expenses = rupiahConverting(expensess);
+
+
+
+// Variable for DataTable
 let rowsPerPage = 10;
 
 let routeNameExpense = {
@@ -25,7 +40,6 @@ let routeNameExpense = {
   edit: "expenses.edit",
   destroy: "expenses.destroy",
 };
-
 let routeNameIncome = {
   create: "expenses.create",
   detail: "expenses.show",
@@ -41,7 +55,6 @@ let headerExpenses = [
   { text: "CATEGORY", value: "category_name" },
   { text: "Operation", value: "operation", width: 40 },
 ];
-
 let headerIncomes = [
   { text: "DATE", value: "date_income", sortable: true },
   { text: "NAME", value: "name_incomes" },
@@ -57,10 +70,10 @@ const searchFieldIncome = ["name_incomes", "category_name"];
 const filterFieldExpense = {
   date: "date_expense",
 };
-
 const filterFieldIncome = {
   date: "date_income",
 };
+
 </script>
 
 <template>
@@ -76,8 +89,54 @@ const filterFieldIncome = {
     <Container>
       <div class="border-b border-gray-200 dark:border-gray-700">
         <div class="aspect-w-16 aspect-h-7 mb-8">
-          <h1 class="font-bold text-center text-2xl">Profit this year</h1>
-          <BarChart />
+          <div>
+            <div
+              class="flex justify-between border-gray-200 border-b dark:border-gray-700 pb-3"
+            >
+              <dl>
+                <dt
+                  class="text-base font-normal text-gray-500 dark:text-gray-400 pb-1"
+                >
+                  Profit this year
+                </dt>
+                <dd
+                  class="leading-none text-3xl font-bold text-gray-900 dark:text-white"
+                >
+                  Rp {{ profit }}
+                </dd>
+              </dl>
+            </div>
+            <div class="grid grid-cols-2 py-3">
+              <dl>
+                <dt
+                  class="text-base font-normal text-gray-500 dark:text-gray-400 pb-1"
+                >
+                  Income
+                </dt>
+                <dd
+                  class="leading-none text-xl font-bold text-green-500 dark:text-green-400"
+                >
+                  Rp {{ incomes }}
+                </dd>
+              </dl>
+              <dl>
+                <dt
+                  class="text-base font-normal text-gray-500 dark:text-gray-400 pb-1"
+                >
+                  Expense
+                </dt>
+                <dd
+                  class="leading-none text-xl font-bold text-red-600 dark:text-red-500"
+                >
+                  -Rp {{ expenses }}
+                </dd>
+              </dl>
+            </div>
+          </div>
+          <div id="chart-section">
+            <!-- <h1 class="font-bold text-center text-2xl">Profit this year</h1> -->
+            <BarChart />
+          </div>
         </div>
         <nav
           class="flex justify-center space-x-2"
