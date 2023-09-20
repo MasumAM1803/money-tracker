@@ -3,6 +3,7 @@ let options = {
   chart: {
     type: "bar",
   },
+  colors: ['#31C48D', '#F05252'],
   xaxis: {
     categories: [
       "Jan",
