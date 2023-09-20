@@ -6,13 +6,17 @@ import { initFlowbite } from "flowbite";
 onMounted(() => {
   initFlowbite();
 });
+
+defineProps({
+    canLogin: Boolean,
+});
 </script>
 
 <template>
   <div class="absolute w-full min-h-screen">
     <div class="relative mb-20">
       <!-- Navigation Menu -->
-      <NavBar />
+      <NavBar :canLogin="canLogin" />
 
       <!-- Page Content -->
       <main class="mt-16">

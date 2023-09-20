@@ -1,6 +1,10 @@
 <script setup>
 import ApplicationLogo from "@/Components/ApplicationLogo.vue";
 import NavLink from "@/Components/Navbar/Navlink/NavLink.vue";
+
+defineProps({
+  canLogin: Boolean,
+});
 </script>
 
 <template>
@@ -53,6 +57,7 @@ import NavLink from "@/Components/Navbar/Navlink/NavLink.vue";
         </div>
       </div>
       <div
+        v-if="canLogin"
         id="navbar-with-mega-menu"
         class="hs-collapse hidden overflow-hidden transition-all duration-300 basis-full grow sm:block"
       >
@@ -60,15 +65,23 @@ import NavLink from "@/Components/Navbar/Navlink/NavLink.vue";
           class="flex flex-col gap-5 mt-5 sm:flex-row sm:items-center sm:justify-end sm:mt-0 sm:pl-5"
         >
           <NavLink
+            v-if="$page.props.auth.user"
             class="font-medium text-gray-600 hover:text-gray-400 dark:text-gray-400 dark:hover:text-gray-500"
-            :href="route('login')"
-            >Login</NavLink
+            :href="route('dashboard')"
+            >Dashboard</NavLink
           >
-          <NavLink
-            class="font-medium text-gray-600 hover:text-gray-400 dark:text-gray-400 dark:hover:text-gray-500"
-            :href="route('register')"
-            >Register</NavLink
-          >
+          <template v-else>
+            <NavLink
+              class="font-medium text-gray-600 hover:text-gray-400 dark:text-gray-400 dark:hover:text-gray-500"
+              :href="route('login')"
+              >Login</NavLink
+            >
+            <NavLink
+              class="font-medium text-gray-600 hover:text-gray-400 dark:text-gray-400 dark:hover:text-gray-500"
+              :href="route('register')"
+              >Register</NavLink
+            >
+          </template>
         </div>
       </div>
     </nav>
