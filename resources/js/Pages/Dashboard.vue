@@ -133,7 +133,7 @@ const filterFieldIncome = {
               </dl>
             </div>
           </div>
-          <div id="chart-section">
+          <div class="" id="chart-section">
             <!-- <h1 class="font-bold text-center text-2xl">Profit this year</h1> -->
             <BarChart />
           </div>

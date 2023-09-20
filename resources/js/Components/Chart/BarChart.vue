@@ -1,9 +1,7 @@
 <script setup>
 let options = {
   chart: {
-    id: "barchart-template",
-    width: "100%",
-    height: "400px",
+    type: "bar",
   },
   xaxis: {
     categories: [
@@ -45,12 +43,30 @@ let options = {
     y: {
       formatter: function (y) {
         if (typeof y !== "undefined") {
-          return "Rp. " + y.toString().replace(/(\d)(?=(\d{3})+(?:\.\d+)?$)/g, "$1.");
+          return (
+            "Rp. " + y.toString().replace(/(\d)(?=(\d{3})+(?:\.\d+)?$)/g, "$1.")
+          );
         }
         return y;
       },
     },
   },
+  responsive: [
+    {
+      breakpoint: 1025,
+      options: {
+        chart: {
+          height: "500px",
+        },
+      },
+      breakpoint: 641,
+      options: {
+        chart: {
+          height: "480px",
+        },
+      },
+    },
+  ],
 };
 let series = [
   {
@@ -71,5 +87,5 @@ let series = [
 </script>
 
 <template>
-  <apexchart type="bar" :options="options" :series="series" height="420px"></apexchart>
+  <apexchart :options="options" :series="series" height="600px"></apexchart>
 </template>
