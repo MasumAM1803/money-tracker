@@ -10,6 +10,7 @@ import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { ZiggyVue } from '../../vendor/tightenco/ziggy/dist/vue.m';
 import Vue3EasyDataTable from 'vue3-easy-data-table';
 import VueTailwindDatepicker from 'vue-tailwind-datepicker';
+import VueApexCharts from "vue3-apexcharts";
 
 const appName = window.document.getElementsByTagName('title')[0]?.innerText || 'Money Tracker';
 
@@ -20,9 +21,11 @@ createInertiaApp({
         // return createApp({ render: () => h(App, props) })
         const VueApp = createApp({ render: () => h(App, props) });
         VueApp.component('EasyDataTable', Vue3EasyDataTable);
+        VueApp.component('apexchart', VueApexCharts)
         return VueApp.use(plugin)
             .use(ZiggyVue, Ziggy)
             .use(VueTailwindDatepicker)
+            .use(VueApexCharts)
             .mount(el);
     },
     progress: {

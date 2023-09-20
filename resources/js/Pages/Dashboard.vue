@@ -1,9 +1,10 @@
 <script setup>
 import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout.vue";
 import Container from "@/Components/Container/Container.vue";
+import ComplexDataTable from "@/Components/DataTable/ComplexDataTable.vue";
+import BarChart from "@/Components/Chart/BarChart.vue"
 import { Head } from "@inertiajs/vue3";
 import { ref } from "vue";
-import ComplexDataTable from "@/Components/DataTable/ComplexDataTable.vue";
 
 let props = defineProps([
   "expenses",
@@ -74,6 +75,10 @@ const filterFieldIncome = {
 
     <Container>
       <div class="border-b border-gray-200 dark:border-gray-700">
+        <div class="aspect-w-16 aspect-h-7 mb-8">
+          <h1 class="font-bold text-center text-2xl">Money Tracker for this year</h1>
+          <BarChart />
+        </div>
         <nav
           class="flex justify-center space-x-2"
           aria-label="Tabs"
