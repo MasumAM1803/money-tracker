@@ -76,7 +76,7 @@ const filterFieldIncome = {
     <Container>
       <div class="border-b border-gray-200 dark:border-gray-700">
         <div class="aspect-w-16 aspect-h-7 mb-8">
-          <h1 class="font-bold text-center text-2xl">Money Tracker for this year</h1>
+          <h1 class="font-bold text-center text-2xl">Profit this year</h1>
           <BarChart />
         </div>
         <nav
