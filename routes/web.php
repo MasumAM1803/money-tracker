@@ -38,6 +38,10 @@ Route::middleware('auth', 'user-access:admin')->group(function () {
     Route::get('/expenses/create', [TrackerController::class, 'createExpense'])->name('expenses.create');
     Route::get('/expenses/edit/{id}', [TrackerController::class, 'editExpense'])->name('expenses.edit');
     Route::get('/expenses/detail/{id}', [TrackerController::class, 'showExpense'])->name('expenses.show');
+
+    Route::get('/incomes/create', [TrackerController::class, 'createIncome'])->name('incomes.create');
+    Route::get('/incomes/edit/{id}', [TrackerController::class, 'editIncome'])->name('incomes.edit');
+    Route::get('/incomes/detail/{id}', [TrackerController::class, 'showIncome'])->name('incomes.show');
 });
 
 Route::middleware('auth', 'user-access:admin')->group(function () {

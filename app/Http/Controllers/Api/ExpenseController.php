@@ -32,8 +32,8 @@ class ExpenseController extends Controller
 
     public function show($id)
     {
-        $categoryExpense = Expense::where('id', $id)->get();
-        return ExpenseResource::collection($categoryExpense);
+        $expense = DetailExpense::where('id', $id)->get();
+        return ExpenseResource::collection($expense);
     }
 
     public function store(ExpenseRequest $request)
@@ -104,9 +104,35 @@ class ExpenseController extends Controller
 
     public function destroy($id)
     {
+        $detail_expense = DetailExpense::find($id);
+        $temp_total = $detail_expense->total;
+        // $detail_expense->delete();
 
-        Expense::find($id)->delete();
+        // $getDate = DetailExpense::where('id', $id)->pluck('date_expense');
+        // foreach ($getDate as $value) {
+        //     $date = new Carbon($value);
+        //     $date_expense = $date->format('Y-m');
+        // }
+        $date_expense = '2014-02';
+        // $getDetailData = DetailExpense::where('date_expense', 'LIKE', '%'.$date_expense.'%')->get();
 
-        return to_route('dashboard');
+        if (DetailExpense::where('date_expense', 'LIKE', '%'.$date_expense.'%')->exists()) {
+            $expense = Expense::where('date_expense', 'LIKE', '%'.$date_expense.'%');
+            $expense->update([
+                'total' => $expense->total - $temp_total
+            ]);
+        } else {
+            $expense = Expense::where('date_expense', 'LIKE', '%'.$date_expense.'%');
+            $expense->update([
+                'total' => 0
+            ]);
+        }
+
+
+        
+
+
+        return $datas;
+        // return to_route('dashboard');
     }
 }

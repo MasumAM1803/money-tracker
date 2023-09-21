@@ -41,10 +41,10 @@ let routeNameExpense = {
   destroy: "expenses.destroy",
 };
 let routeNameIncome = {
-  create: "expenses.create",
-  detail: "expenses.show",
-  edit: "expenses.edit",
-  destroy: "expenses.destroy",
+  create: "incomes.create",
+  detail: "incomes.show",
+  edit: "incomes.edit",
+  destroy: "incomes.destroy",
 };
 
 let headerExpenses = [

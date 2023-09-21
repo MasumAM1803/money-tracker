@@ -25,7 +25,6 @@ createInertiaApp({
         return VueApp.use(plugin)
             .use(ZiggyVue, Ziggy)
             .use(VueTailwindDatepicker)
-            .use(VueApexCharts)
             .mount(el);
     },
     progress: {

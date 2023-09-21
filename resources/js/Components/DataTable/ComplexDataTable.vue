@@ -1,5 +1,9 @@
 <script setup>
 import { ref, computed } from "vue";
+import { useForm } from "@inertiajs/vue3";
+
+const form = useForm({});
+
 let props = defineProps([
   "headers",
   "datas",
@@ -70,6 +74,14 @@ const filterOptions = computed(() => {
   }
   return filterOptionsArray;
 });
+
+// FUNCTION
+function deleteData(id) {
+  // console.log(props.routeName.destroy)
+  if (confirm("Are you sure you want to Delete?")) {
+    form.delete(route(props.routeName.destroy, id));
+  }
+}
 </script>
 
 <template>
@@ -224,21 +236,21 @@ const filterOptions = computed(() => {
     :sort-type="sortType"
     multi-sort
   >
-    <template #item-operation="{ id }">
+    <template #item-operation="{ detail_id }">
       <form
         method="GET"
         class="flex items-center justify-center px-6 py-4 space-x-3"
       >
         <a
-          href="#"
+          :href="route(props.routeName.edit, detail_id)"
           class="font-medium text-blue-600 dark:text-blue-500 hover:underline"
           >Edit</a
         >
         <button
-          @click="deleteExpense(id)"
+          @click="deleteData(detail_id)"
           class="font-medium text-red-600 dark:text-red-500 hover:underline"
         >
-          Remove
+          Remove {{ detail_id }}
         </button>
       </form>
     </template>

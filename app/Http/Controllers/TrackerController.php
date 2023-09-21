@@ -28,6 +28,7 @@ class TrackerController extends Controller
             ->select(
                 'e.*',
                 'u.*',
+                'de.id AS detail_id',
                 'de.name AS name_expenses',
                 'de.description AS description',
                 'de.sub_total AS sub_total',
@@ -35,7 +36,7 @@ class TrackerController extends Controller
                 'ce.id AS category_id',
                 'ce.name AS category_name'
             )
-            ->orderBy('e.date_expense', 'DESC')
+            ->orderBy('de.date_expense', 'DESC')
             ->get();
 
         $date_expense = DetailExpense::orderBy('date_expense', 'DESC')
@@ -74,6 +75,7 @@ class TrackerController extends Controller
             ->select(
                 'i.*',
                 'u.*',
+                'di.id AS detail_id',
                 'di.name AS name_incomes',
                 'di.description AS description',
                 'di.sub_total AS sub_total',
@@ -81,7 +83,7 @@ class TrackerController extends Controller
                 'ci.id AS category_id',
                 'ci.name AS category_name'
             )
-            ->orderBy('i.date_income', 'DESC')
+            ->orderBy('di.date_income', 'DESC')
             ->get();
 
         $date_income = DetailIncome::orderBy('date_income', 'DESC')
@@ -122,6 +124,7 @@ class TrackerController extends Controller
         ));
     }
 
+    // EXPENSES SECTION
     public function createExpense()
     {
         $user_id = Auth::id();
@@ -130,15 +133,36 @@ class TrackerController extends Controller
         return Inertia::render('Tracker/Expense/Create', compact('user_id', 'categories'));
     }
 
-    public function editExpense()
+    public function editExpense($id)
     {
         $categories = CategoryExpense::orderBy('name', 'ASC')->get();
 
-        return Inertia::render('Tracker/Expense/Edit', compact('categories'));
+        return Inertia::render('Tracker/Expense/Edit', compact('id', 'categories'));
     }
 
-    public function showExpense()
+    public function showExpense($id)
     {
-        return Inertia::render('Tracker/Expense/Detail');
+        return Inertia::render('Tracker/Expense/Detail', compact('id'));
+    }
+
+    // INCOMES SECTION
+    public function createIncome()
+    {
+        $user_id = Auth::id();
+        $categories = CategoryIncome::orderBy('name', 'ASC')->get();
+
+        return Inertia::render('Tracker/Income/Create', compact('user_id', 'categories'));
+    }
+
+    public function editIncome($id)
+    {
+        $categories = CategoryIncome::orderBy('name', 'ASC')->get();
+
+        return Inertia::render('Tracker/Income/Edit', compact('id', 'categories'));
+    }
+
+    public function showIncome($id)
+    {
+        return Inertia::render('Tracker/Income/Detail', compact('id'));
     }
 }
