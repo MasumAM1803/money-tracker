@@ -135,9 +135,10 @@ class TrackerController extends Controller
 
     public function editExpense($id)
     {
+        $user_id = Auth::id();
         $categories = CategoryExpense::orderBy('name', 'ASC')->get();
 
-        return Inertia::render('Tracker/Expense/Edit', compact('id', 'categories'));
+        return Inertia::render('Tracker/Expense/Edit', compact('user_id', 'id', 'categories'));
     }
 
     public function showExpense($id)

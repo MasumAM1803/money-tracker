@@ -15,6 +15,6 @@ class DetailExpenseSeeder extends Seeder
      */
     public function run()
     {
-        DetailExpense::factory(20)->create();
+        DetailExpense::factory(10)->create();
     }
 }

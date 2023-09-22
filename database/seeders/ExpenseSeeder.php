@@ -15,6 +15,6 @@ class ExpenseSeeder extends Seeder
      */
     public function run()
     {
-        Expense::factory(10)->create();
+        Expense::factory(5)->create();
     }
 }

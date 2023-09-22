@@ -15,6 +15,6 @@ class IncomeSeeder extends Seeder
      */
     public function run()
     {
-        Income::factory(10)->create();
+        Income::factory(5)->create();
     }
 }

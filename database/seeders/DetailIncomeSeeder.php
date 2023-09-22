@@ -15,6 +15,6 @@ class DetailIncomeSeeder extends Seeder
      */
     public function run()
     {
-        DetailIncome::factory(20)->create();
+        DetailIncome::factory(10)->create();
     }
 }

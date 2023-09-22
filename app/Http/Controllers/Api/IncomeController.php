@@ -5,7 +5,9 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\IncomeRequest;
 use App\Http\Resources\IncomeResource;
+use App\Models\DetailIncome;
 use App\Models\Income;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class IncomeController extends Controller
@@ -24,7 +26,7 @@ class IncomeController extends Controller
         Income::create([
             'total' => $request->name,
             'user_id' => $request->user_id,
-            'date_expense' => $request->date_expense
+            'date_income' => $request->date_income
         ]);
     }
 
@@ -36,7 +38,32 @@ class IncomeController extends Controller
 
     public function destroy($id) {
 
-        Income::find($id)->delete();
+        $detail_income = DetailIncome::find($id);
+        $temp_total = $detail_income->sub_total;
+        $date_income = null;
+
+        $get_date = DetailIncome::where('id', $id)->pluck('date_income');
+        foreach ($get_date as $value) {
+            $date = new Carbon($value);
+            $date_income = $date->format('Y-m');
+        }
+
+        $detail_income->delete();
+        
+        if (DetailIncome::where('date_income', 'LIKE', '%'.$date_income.'%')->exists()) {
+            $income = Income::where('date_income', 'LIKE', '%'.$date_income.'%')->first();
+            Income::find($income->id)->update([
+                'total' => $income->total - $temp_total
+            ]);
+        } else {
+            $income = Income::where('date_income', 'LIKE', '%'.$date_income.'%')->first();
+            // METHOD 1
+            Income::find($income->id)->update([
+                'total' => 0
+            ]);
+            // METHOD 2
+            // Income::find($date_income)->delete();
+        }
 
         return to_route('dashboard');
     }

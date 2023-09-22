@@ -32,8 +32,8 @@ class ExpenseController extends Controller
 
     public function show($id)
     {
-        $expense = DetailExpense::where('id', $id)->get();
-        return ExpenseResource::collection($expense);
+        $detail_expense = DetailExpense::where('id', $id)->get();
+        return ExpenseResource::collection($detail_expense);
     }
 
     public function store(ExpenseRequest $request)
