@@ -116,93 +116,192 @@ class TrackerController extends Controller
         }
 
 
-        // CHART DATA SECTION
-        $expense_data = Expense::where('date_expense', 'LIKE', '%' . '2014' . '%')->get();
-        $income_data = Income::where('date_income', 'LIKE', '%' . '2007' . '%')->get();
+        // PROFIT SECTION
+        $current_year = Carbon::now()->format('Y');
+        $expense_data = Expense::where('date_expense', 'LIKE', '%' . $current_year . '%')->get();
+        $income_data = Income::where('date_income', 'LIKE', '%' . $current_year . '%')->get();
         $total_expense = null;
         $total_income = null;
 
         foreach ($expense_data as $value) {
             $total_expense = $total_expense + $value->total;
         }
-
         foreach ($income_data as $value) {
             $total_income = $total_income + $value->total;
         }
-
         $profit = $total_income - $total_expense;
 
-        $expense_chart = new stdClass;
-        $result_expense = [];
+        // CHART DATA SECTION
+        $result_income = [
+            (object) ['x' => 'Jan', 'y' => 0],
+            (object) ['x' => 'Feb', 'y' => 0],
+            (object) ['x' => 'Mar', 'y' => 0],
+            (object) ['x' => 'Apr', 'y' => 0],
+            (object) ['x' => 'May', 'y' => 0],
+            (object) ['x' => 'Jun', 'y' => 0],
+            (object) ['x' => 'Jul', 'y' => 0],
+            (object) ['x' => 'Aug', 'y' => 0],
+            (object) ['x' => 'Sep', 'y' => 0],
+            (object) ['x' => 'Oct', 'y' => 0],
+            (object) ['x' => 'Nov', 'y' => 0],
+            (object) ['x' => 'Dec', 'y' => 0],
+        ];
+        $result_expense = [
+            (object) ['x' => 'Jan', 'y' => 0],
+            (object) ['x' => 'Feb', 'y' => 0],
+            (object) ['x' => 'Mar', 'y' => 0],
+            (object) ['x' => 'Apr', 'y' => 0],
+            (object) ['x' => 'May', 'y' => 0],
+            (object) ['x' => 'Jun', 'y' => 0],
+            (object) ['x' => 'Jul', 'y' => 0],
+            (object) ['x' => 'Aug', 'y' => 0],
+            (object) ['x' => 'Sep', 'y' => 0],
+            (object) ['x' => 'Oct', 'y' => 0],
+            (object) ['x' => 'Nov', 'y' => 0],
+            (object) ['x' => 'Dec', 'y' => 0],
+        ];
+
         foreach ($expense_data as $value) {
+            $expense_chart = new stdClass;
             $date = new Carbon($value->date_expense);
             $value->date_expense = $date->format('M');
             switch ($value->date_expense) {
                 case 'Jan':
                     $expense_chart->x = 'Jan';
                     $expense_chart->y = $value->total;
-                    array_push($result_expense, $expense_chart);
+                    data_set($result_expense, 0, $expense_chart);
                     break;
                 case 'Feb':
                     $expense_chart->x = 'Feb';
                     $expense_chart->y = $value->total;
-                    array_push($result_expense, $expense_chart);
+                    data_set($result_expense, 1, $expense_chart);
                     break;
                 case 'Mar':
                     $expense_chart->x = 'Mar';
                     $expense_chart->y = $value->total;
-                    array_push($result_expense, $expense_chart);
+                    data_set($result_expense, 2, $expense_chart);
                     break;
                 case 'Apr':
                     $expense_chart->x = 'Apr';
                     $expense_chart->y = $value->total;
-                    array_push($result_expense, $expense_chart);
+                    data_set($result_expense, 3, $expense_chart);
                     break;
                 case 'May':
                     $expense_chart->x = 'May';
                     $expense_chart->y = $value->total;
-                    array_push($result_expense, $expense_chart);
+                    data_set($result_expense, 4, $expense_chart);
                     break;
                 case 'Jun':
                     $expense_chart->x = 'Jun';
                     $expense_chart->y = $value->total;
-                    array_push($result_expense, $expense_chart);
+                    data_set($result_expense, 5, $expense_chart);
                     break;
                 case 'Jul':
                     $expense_chart->x = 'Jul';
                     $expense_chart->y = $value->total;
-                    array_push($result_expense, $expense_chart);
+                    data_set($result_expense, 6, $expense_chart);
                     break;
                 case 'Aug':
                     $expense_chart->x = 'Aug';
                     $expense_chart->y = $value->total;
-                    array_push($result_expense, $expense_chart);
+                    data_set($result_expense, 7, $expense_chart);
                     break;
                 case 'Sep':
                     $expense_chart->x = 'Sep';
                     $expense_chart->y = $value->total;
-                    array_push($result_expense, $expense_chart);
+                    data_set($result_expense, 8, $expense_chart);
                     break;
                 case 'Oct':
                     $expense_chart->x = 'Oct';
                     $expense_chart->y = $value->total;
-                    array_push($result_expense, $expense_chart);
+                    data_set($result_expense, 9, $expense_chart);
                     break;
                 case 'Nov':
                     $expense_chart->x = 'Nov';
                     $expense_chart->y = $value->total;
-                    array_push($result_expense, $expense_chart);
+                    data_set($result_expense, 10, $expense_chart);
                     break;
                 case 'Dec':
                     $expense_chart->x = 'Dec';
                     $expense_chart->y = $value->total;
-                    array_push($result_expense, $expense_chart);
+                    data_set($result_expense, 11, $expense_chart);
                     break;
                 default:
-                    array_push($result_expense, 0);
                     break;
             }
         }
+
+        foreach ($income_data as $value) {
+            $income_chart = new stdClass;
+            $date = new Carbon($value->date_income);
+            $value->date_income = $date->format('M');
+            switch ($value->date_income) {
+                case 'Jan':
+                    $income_chart->x = 'Jan';
+                    $income_chart->y = $value->total;
+                    data_set($result_income, 0, $income_chart);
+                    break;
+                case 'Feb':
+                    $income_chart->x = 'Feb';
+                    $income_chart->y = $value->total;
+                    data_set($result_income, 1, $income_chart);
+                    break;
+                case 'Mar':
+                    $income_chart->x = 'Mar';
+                    $income_chart->y = $value->total;
+                    data_set($result_income, 2, $income_chart);
+                    break;
+                case 'Apr':
+                    $income_chart->x = 'Apr';
+                    $income_chart->y = $value->total;
+                    data_set($result_income, 3, $income_chart);
+                    break;
+                case 'May':
+                    $income_chart->x = 'May';
+                    $income_chart->y = $value->total;
+                    data_set($result_income, 4, $income_chart);
+                    break;
+                case 'Jun':
+                    $income_chart->x = 'Jun';
+                    $income_chart->y = $value->total;
+                    data_set($result_income, 5, $income_chart);
+                    break;
+                case 'Jul':
+                    $income_chart->x = 'Jul';
+                    $income_chart->y = $value->total;
+                    data_set($result_income, 6, $income_chart);
+                    break;
+                case 'Aug':
+                    $income_chart->x = 'Aug';
+                    $income_chart->y = $value->total;
+                    data_set($result_income, 7, $income_chart);
+                    break;
+                case 'Sep':
+                    $income_chart->x = 'Sep';
+                    $income_chart->y = $value->total;
+                    data_set($result_income, 8, $income_chart);
+                    break;
+                case 'Oct':
+                    $income_chart->x = 'Oct';
+                    $income_chart->y = $value->total;
+                    data_set($result_income, 9, $income_chart);
+                    break;
+                case 'Nov':
+                    $income_chart->x = 'Nov';
+                    $income_chart->y = $value->total;
+                    data_set($result_income, 10, $income_chart);
+                    break;
+                case 'Dec':
+                    $income_chart->x = 'Dec';
+                    $income_chart->y = $value->total;
+                    data_set($result_income, 11, $income_chart);
+                    break;
+                default:
+                    break;
+            }
+        }
+
+        // ========================================== //
         // return $result_expense;
         return Inertia::render('Dashboard', compact(
             'expenses',
@@ -216,6 +315,7 @@ class TrackerController extends Controller
             'total_income',
             'total_expense',
             'profit',
+            'result_income',
             'result_expense',
         ));
     }

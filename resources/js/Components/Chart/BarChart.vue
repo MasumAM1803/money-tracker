@@ -1,8 +1,6 @@
 <script setup>
 let props = defineProps(["data_a", "data_b"])
 
-console.log(props.data_a)
-
 let options = {
   chart: {
     type: "bar",
@@ -76,38 +74,11 @@ let options = {
 let series = [
   {
     name: "Income",
-    data: [
-      { x: "Jan", y: 4200000 },
-      { x: "Feb", y: 4200000 },
-      { x: "Mar", y: 4200000 },
-      { x: "Apr", y: 4200000 },
-      { x: "May", y: 4200000 },
-      { x: "Jun", y: 4200000 },
-      { x: "Jul", y: 4200000 },
-      { x: "Aug", y: 4200000 },
-      { x: "Sep", y: 4200000 },
-      { x: "Oct", y: 4200000 },
-      { x: "Nov", y: 4200000 },
-      { x: "Dec", y: 4200000 },
-    ],
+    data: props.data_a,
   },
   {
     name: "Expense",
-    // data: props.data_a,
-    data: [
-      { x: "Jan", y: 2800000 },
-      { x: "Feb", y: 2500000 },
-      { x: "Mar", y: 2200000 },
-      { x: "Apr", y: 2100000 },
-      { x: "May", y: 2000000 },
-      { x: "Jun", y: 2600000 },
-      { x: "Jul", y: 2250000 },
-      { x: "Aug", y: 2100000 },
-      { x: "Sep", y: 2450000 },
-      { x: "Oct", y: 2351346 },
-      { x: "Nov", y: 2700000 },
-      { x: "Dec", y: 2300000 },
-    ],
+    data: props.data_b,
   },
 ];
 </script>

@@ -18,6 +18,7 @@ let props = defineProps([
   "total_income",
   "total_expense",
   "profit",
+  "result_income",
   "result_expense",
 ]);
 
@@ -29,7 +30,6 @@ function rupiahConverting(val) {
 let profit = rupiahConverting(props.profit);
 let incomes = rupiahConverting(props.total_income);
 let expenses = rupiahConverting(props.total_expense);
-
 
 
 // Variable for DataTable
@@ -136,7 +136,7 @@ const filterFieldIncome = {
           </div>
           <div class="" id="chart-section">
             <!-- <h1 class="font-bold text-center text-2xl">Profit this year</h1> -->
-            <BarChart :data_a="result_expense" />
+            <BarChart :data_a="result_income" :data_b="result_expense" />
           </div>
         </div>
         <nav
