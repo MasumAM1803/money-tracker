@@ -103,36 +103,35 @@ class ExpenseController extends Controller
     }
 
     public function destroy($id)
-    {
+    {   
         $detail_expense = DetailExpense::find($id);
-        $temp_total = $detail_expense->total;
-        // $detail_expense->delete();
+        $temp_total = $detail_expense->sub_total;
+        $date_expense = null;
 
-        // $getDate = DetailExpense::where('id', $id)->pluck('date_expense');
-        // foreach ($getDate as $value) {
-        //     $date = new Carbon($value);
-        //     $date_expense = $date->format('Y-m');
-        // }
-        $date_expense = '2014-02';
-        // $getDetailData = DetailExpense::where('date_expense', 'LIKE', '%'.$date_expense.'%')->get();
+        $get_date = DetailExpense::where('id', $id)->pluck('date_expense');
+        foreach ($get_date as $value) {
+            $date = new Carbon($value);
+            $date_expense = $date->format('Y-m');
+        }
+
+        $detail_expense->delete();
+        // $date_expense = '2014-04';
+        // $expense = Expense::where('date_expense', 'LIKE', '%'.$date_expense.'%')->first();
 
         if (DetailExpense::where('date_expense', 'LIKE', '%'.$date_expense.'%')->exists()) {
-            $expense = Expense::where('date_expense', 'LIKE', '%'.$date_expense.'%');
-            $expense->update([
+            $expense = Expense::where('date_expense', 'LIKE', '%'.$date_expense.'%')->first();
+            Expense::find($expense->id)->update([
                 'total' => $expense->total - $temp_total
             ]);
         } else {
-            $expense = Expense::where('date_expense', 'LIKE', '%'.$date_expense.'%');
-            $expense->update([
+            $expense = Expense::where('date_expense', 'LIKE', '%'.$date_expense.'%')->first();
+            // METHOD 1
+            Expense::find($expense->id)->update([
                 'total' => 0
             ]);
+            // METHOD 2
+            // Expense::find($date_expense)->delete();
         }
-
-
-        
-
-
-        return $datas;
-        // return to_route('dashboard');
+        return to_route('dashboard');
     }
 }

@@ -15,7 +15,7 @@ return new class extends Migration
     {
         Schema::create('incomes', function (Blueprint $table) {
             $table->id();
-            $table->float('total')->default(0);
+            $table->decimal('total', 20, 0)->default(0);
             $table->tinyInteger('user_id');
             $table->dateTime('date_income');
             $table->timestamps();

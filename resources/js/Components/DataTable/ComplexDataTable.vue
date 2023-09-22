@@ -250,7 +250,7 @@ function deleteData(id) {
           @click="deleteData(detail_id)"
           class="font-medium text-red-600 dark:text-red-500 hover:underline"
         >
-          Remove {{ detail_id }}
+          Remove
         </button>
       </form>
     </template>
