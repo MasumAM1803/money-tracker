@@ -18,6 +18,7 @@ let props = defineProps([
   "total_income",
   "total_expense",
   "profit",
+  "result_expense",
 ]);
 
 function rupiahConverting(val) {
@@ -135,7 +136,7 @@ const filterFieldIncome = {
           </div>
           <div class="" id="chart-section">
             <!-- <h1 class="font-bold text-center text-2xl">Profit this year</h1> -->
-            <BarChart />
+            <BarChart :data_a="result_expense" />
           </div>
         </div>
         <nav

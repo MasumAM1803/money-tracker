@@ -13,6 +13,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
+use stdClass;
 
 class TrackerController extends Controller
 {
@@ -116,8 +117,8 @@ class TrackerController extends Controller
 
 
         // CHART DATA SECTION
-        $expense_data = Expense::where('date_expense', 'LIKE', '%'.'2007'.'%')->get();
-        $income_data = Income::where('date_income', 'LIKE', '%'.'2007'.'%')->get();
+        $expense_data = Expense::where('date_expense', 'LIKE', '%' . '2014' . '%')->get();
+        $income_data = Income::where('date_income', 'LIKE', '%' . '2007' . '%')->get();
         $total_expense = null;
         $total_income = null;
 
@@ -131,19 +132,91 @@ class TrackerController extends Controller
 
         $profit = $total_income - $total_expense;
 
-        // return $total_expense;
-
-        return Inertia::render('Dashboard', compact('expenses', 
-            'category_expenses', 
-            'date_expense', 
+        $expense_chart = new stdClass;
+        $result_expense = [];
+        foreach ($expense_data as $value) {
+            $date = new Carbon($value->date_expense);
+            $value->date_expense = $date->format('M');
+            switch ($value->date_expense) {
+                case 'Jan':
+                    $expense_chart->x = 'Jan';
+                    $expense_chart->y = $value->total;
+                    array_push($result_expense, $expense_chart);
+                    break;
+                case 'Feb':
+                    $expense_chart->x = 'Feb';
+                    $expense_chart->y = $value->total;
+                    array_push($result_expense, $expense_chart);
+                    break;
+                case 'Mar':
+                    $expense_chart->x = 'Mar';
+                    $expense_chart->y = $value->total;
+                    array_push($result_expense, $expense_chart);
+                    break;
+                case 'Apr':
+                    $expense_chart->x = 'Apr';
+                    $expense_chart->y = $value->total;
+                    array_push($result_expense, $expense_chart);
+                    break;
+                case 'May':
+                    $expense_chart->x = 'May';
+                    $expense_chart->y = $value->total;
+                    array_push($result_expense, $expense_chart);
+                    break;
+                case 'Jun':
+                    $expense_chart->x = 'Jun';
+                    $expense_chart->y = $value->total;
+                    array_push($result_expense, $expense_chart);
+                    break;
+                case 'Jul':
+                    $expense_chart->x = 'Jul';
+                    $expense_chart->y = $value->total;
+                    array_push($result_expense, $expense_chart);
+                    break;
+                case 'Aug':
+                    $expense_chart->x = 'Aug';
+                    $expense_chart->y = $value->total;
+                    array_push($result_expense, $expense_chart);
+                    break;
+                case 'Sep':
+                    $expense_chart->x = 'Sep';
+                    $expense_chart->y = $value->total;
+                    array_push($result_expense, $expense_chart);
+                    break;
+                case 'Oct':
+                    $expense_chart->x = 'Oct';
+                    $expense_chart->y = $value->total;
+                    array_push($result_expense, $expense_chart);
+                    break;
+                case 'Nov':
+                    $expense_chart->x = 'Nov';
+                    $expense_chart->y = $value->total;
+                    array_push($result_expense, $expense_chart);
+                    break;
+                case 'Dec':
+                    $expense_chart->x = 'Dec';
+                    $expense_chart->y = $value->total;
+                    array_push($result_expense, $expense_chart);
+                    break;
+                default:
+                    array_push($result_expense, 0);
+                    break;
+            }
+        }
+        // return $result_expense;
+        return Inertia::render('Dashboard', compact(
+            'expenses',
+            'category_expenses',
+            'date_expense',
             'date_expense_filtered',
             'incomes',
-            'category_incomes', 
-            'date_income', 
+            'category_incomes',
+            'date_income',
             'date_income_filtered',
             'total_income',
             'total_expense',
             'profit',
+            'result_expense',
         ));
     }
 
