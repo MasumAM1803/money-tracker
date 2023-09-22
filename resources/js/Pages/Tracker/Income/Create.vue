@@ -1,4 +1,26 @@
 <script setup>
+import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout.vue";
+import Container from "@/Components/Container/Container.vue";
+import VueTailwindDatepicker from "vue-tailwind-datepicker";
+import { Head, useForm } from "@inertiajs/vue3";
+import { ref } from "vue";
+
+let props = defineProps(["user_id", "categories"]);
+const dateValue = ref([]);
+const form = useForm({
+  name: "",
+  sub_total: 0,
+  category_id: "",
+  date: "",
+  description: "",
+  user_id: props.user_id,
+})
+
+const submit = () => {
+  form.post(route("incomes.store"), {
+    onFinish: () => form.reset()
+  })
+}
 </script>
 
 <template>
@@ -7,166 +29,117 @@
   <AuthenticatedLayout>
     <template #header>
       <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-        Add Expense
+        Add Income
       </h2>
     </template>
 
-    <Container>
+    <Container class="">
+      <div class="pb-32">
+      <h2 class="mb-4 text-xl font-bold text-gray-900 dark:text-white">
+        Add a new Income
+      </h2>
       <form @submit.prevent="submit">
+        <input
+            type="text"
+            name="user_id"
+            id="user_id"
+            class="hidden"
+            placeholder=""
+            v-model="form.user_id"
+          />
         <div class="relative z-0 w-full mb-6 group">
           <input
             type="text"
-            name="title"
-            id="title"
+            name="name"
+            id="name"
             class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
             placeholder=""
             required
-            v-model="form.title"
+            v-model="form.name"
           />
           <label
-            for="title"
+            for="name"
             class="peer-focus:font-medium absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
-            >Title</label
+            >Name</label
+          >
+        </div>
+        <div class="relative z-0 w-full mb-6 group">
+          <input
+            type="number"
+            name="sub_total"
+            id="sub_total"
+            class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+            placeholder=""
+            required
+            v-model="form.sub_total"
+          />
+          <label
+            for="sub_total"
+            class="peer-focus:font-medium absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
+            >Price</label
           >
         </div>
         <div class="grid md:grid-cols-3 md:gap-6">
           <div class="relative z-0 w-full mb-6 group">
             <label
-              for="category_id"
+              for="countries"
               class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
-              >Select Category</label
+              >Select an option</label
             >
             <select
-              id="category_id"
+              id="countries"
               class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
               v-model="form.category_id"
             >
-              <option value="">Choose a category</option>
+              <option value="">Choose a Category</option>
               <option
-                v-for="(category, index) in props.categories"
+                v-for="(item, index) in props.categories"
                 :key="index"
-                :value="category.id"
+                :value="item.id"
               >
-                {{ category.name }}
+                {{ item.name }}
               </option>
             </select>
           </div>
-          <div class="relative z-10 w-full mb-6 group">
+          <div class="relative z-0 w-full mb-6">
             <label
-              for="tag_id"
+              for="date"
               class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
-              >Select Tag</label
+              >Pick Date</label
             >
-
-            <button
-              id="dropdownTagButton"
-              data-dropdown-toggle="dropdownTag"
-              class="inline-flex items-center justify-between bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-              type="button"
-            >
-              Choose a Tag
-              <svg
-                class="w-2.5 h-2.5 ml-2.5 text-gray-500"
-                aria-hidden="true"
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 10 6"
-              >
-                <path
-                  stroke="currentColor"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="m1 1 4 4 4-4"
-                />
-              </svg>
-            </button>
-
-            <!-- Dropdown menu -->
-            <div
-              id="dropdownTag"
-              class="z-10 hidden bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-            >
-              <ul
-                class="h-48 px-3 pb-3 overflow-y-auto text-sm text-gray-700 dark:text-gray-200"
-                aria-labelledby="dropdownTagButton"
-              >
-                <li v-for="(item, index) in props.tags" :key="index">
-                  <div
-                    class="flex items-center p-2 rounded hover:bg-gray-100 dark:hover:bg-gray-600"
-                  >
-                    <input
-                      :id="item.id"
-                      :value="item.id"
-                      type="checkbox"
-                      class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"
-                      v-model="form.tag_id"
-                    />
-                    <label
-                      :for="item.id"
-                      class="w-full ml-2 text-sm font-medium text-gray-900 rounded dark:text-gray-300"
-                      >{{ item.tag }}</label
-                    >
-                  </div>
-                </li>
-              </ul>
-            </div>
-          </div>
-          <div class="relative z-0 w-full mb-6 group">
-            <label
-              class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
-              for="images"
-              >Upload Image Banner</label
-            >
-            <input
-              class="block w-full text-sm text-gray-900 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 dark:text-gray-400 focus:outline-none dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400"
-              id="images"
-              name="images"
-              type="file"
-              accept="image/*"
-              @change="onFileChange"
+            <vue-tailwind-datepicker
+              input-classes="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+              as-single
+              v-model="form.date"
             />
           </div>
         </div>
-        <div class="relative z-0 w-full mb-6 group">
-          <ckeditor
-            id="editor"
-            :editor="editor"
-            v-model="form.content"
-            :config="editorConfig"
-          ></ckeditor>
-        </div>
-        <div class="relative z-0 w-fit mb-6 group">
+        <div class="mb-6 sm:col-span-2">
           <label
-            for="is_draft"
+            for="description"
             class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
-            >Publish or Draft</label
+            >Description</label
           >
-          <select
-            id="is_draft"
-            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-            v-model="form.is_draft"
-          >
-            <option value="1">Publish</option>
-            <option value="0">Draft</option>
-          </select>
+          <textarea
+            id="description"
+            v-model="form.description"
+            rows="6"
+            class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+            placeholder="Your description here"
+            style="resize: none"
+          ></textarea>
         </div>
         <div class="flex md:flex-row flex-col md:gap-6 gap-4">
-          <!-- <button
-                @click="draftPost(1)"
-                class="text-white bg-orange-500 hover:bg-orange-700 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
-              >
-                Draft
-              </button> -->
           <button
             type="submit"
             class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
           >
             Save
           </button>
-          <CancelButton />
+          <!-- <CancelButton /> -->
         </div>
       </form>
+    </div>
     </Container>
   </AuthenticatedLayout>
 </template>
