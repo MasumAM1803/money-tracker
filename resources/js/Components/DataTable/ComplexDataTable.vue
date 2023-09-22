@@ -237,20 +237,20 @@ function deleteData(id) {
     :sort-type="sortType"
     multi-sort
   >
-    <template #item-description="{ description }">
+    <template #item-description="{ detail_id, description }">
         <td class="lg:flex items-center px-6 py-4 space-x-3">
-          <p class="line-clamp-2">{{ description }}</p>
-          <!-- <p class="line-clamp-2">
+          <!-- <p class="line-clamp-2">{{ description }}</p> -->
+          <p class="line-clamp-2">
             <a
-              data-modal-target="modal-description"
-              data-modal-toggle="modal-description"
+              :data-modal-target="'modal-'+detail_id"
+              :data-modal-toggle="'modal-'+detail_id"
               class="cursor-pointer"
             >
               {{  description }}
               </a>
-          </p> -->
+          </p>
         </td>
-        <!-- <Modal :description="description" /> -->
+        <Modal :modalName="'modal-'+detail_id" :description="description" />
       </template>
     <template #item-operation="{ detail_id }">
       <form
