@@ -18,7 +18,7 @@ class IncomeController extends Controller
     }
     
     public function show($id) {
-        $categoryIncome = Income::where('id', $id)->get();
+        $categoryIncome = DetailIncome::where('id', $id)->get();
         return IncomeResource::collection($categoryIncome);
     }
 
@@ -49,7 +49,7 @@ class IncomeController extends Controller
         }
 
         $detail_income->delete();
-        
+
         if (DetailIncome::where('date_income', 'LIKE', '%'.$date_income.'%')->exists()) {
             $income = Income::where('date_income', 'LIKE', '%'.$date_income.'%')->first();
             Income::find($income->id)->update([
