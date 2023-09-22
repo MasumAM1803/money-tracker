@@ -15,6 +15,9 @@ let props = defineProps([
   "category_incomes",
   "date_income",
   "date_income_filtered",
+  "total_income",
+  "total_expense",
+  "profit",
 ]);
 
 function rupiahConverting(val) {
@@ -22,12 +25,9 @@ function rupiahConverting(val) {
 }
 
 // Variable for Chart
-let profitt = 50000000;
-let incomess = 5000000;
-let expensess = 2000000;
-let profit = rupiahConverting(profitt);
-let incomes = rupiahConverting(incomess);
-let expenses = rupiahConverting(expensess);
+let profit = rupiahConverting(props.profit);
+let incomes = rupiahConverting(props.total_income);
+let expenses = rupiahConverting(props.total_expense);
 
 
 

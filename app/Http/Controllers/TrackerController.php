@@ -7,6 +7,7 @@ use App\Models\CategoryIncome;
 use App\Models\DetailExpense;
 use App\Models\DetailIncome;
 use App\Models\Expense;
+use App\Models\Income;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -113,6 +114,25 @@ class TrackerController extends Controller
             }
         }
 
+
+        // CHART DATA SECTION
+        $expense_data = Expense::where('date_expense', 'LIKE', '%'.'2007'.'%')->get();
+        $income_data = Income::where('date_income', 'LIKE', '%'.'2007'.'%')->get();
+        $total_expense = null;
+        $total_income = null;
+
+        foreach ($expense_data as $value) {
+            $total_expense = $total_expense + $value->total;
+        }
+
+        foreach ($income_data as $value) {
+            $total_income = $total_income + $value->total;
+        }
+
+        $profit = $total_income - $total_expense;
+
+        // return $total_expense;
+
         return Inertia::render('Dashboard', compact('expenses', 
             'category_expenses', 
             'date_expense', 
@@ -121,6 +141,9 @@ class TrackerController extends Controller
             'category_incomes', 
             'date_income', 
             'date_income_filtered',
+            'total_income',
+            'total_expense',
+            'profit',
         ));
     }
 
