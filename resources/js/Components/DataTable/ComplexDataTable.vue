@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed } from "vue";
 import { useForm } from "@inertiajs/vue3";
+import Modal from "@/Components/Modal/Modal.vue";
 
 const form = useForm({});
 
@@ -236,6 +237,21 @@ function deleteData(id) {
     :sort-type="sortType"
     multi-sort
   >
+    <template #item-description="{ description }">
+        <td class="lg:flex items-center px-6 py-4 space-x-3">
+          <p class="line-clamp-2">{{ description }}</p>
+          <!-- <p class="line-clamp-2">
+            <a
+              data-modal-target="modal-description"
+              data-modal-toggle="modal-description"
+              class="cursor-pointer"
+            >
+              {{  description }}
+              </a>
+          </p> -->
+        </td>
+        <!-- <Modal :description="description" /> -->
+      </template>
     <template #item-operation="{ detail_id }">
       <form
         method="GET"
