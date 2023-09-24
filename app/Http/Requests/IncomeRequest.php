@@ -24,9 +24,12 @@ class IncomeRequest extends FormRequest
     public function rules()
     {
         return [
-            'total' => 'required',
+            'name' => 'required|string|max:255',
+            'sub_total' => 'required|numeric',
+            'category_id' => 'required|exists:App\Models\CategoryIncome,id',
             'user_id' => 'required|exists:App\Models\User,id',
-            'date_income' => 'required'
+            'date' => 'required',
+            'description' => 'nullable|string',
         ];
     }
 }
