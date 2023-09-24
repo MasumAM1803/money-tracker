@@ -23,11 +23,47 @@ class IncomeController extends Controller
     }
 
     public function store(IncomeRequest $request) {
-        Income::create([
-            'total' => $request->name,
-            'user_id' => $request->user_id,
-            'date_income' => $request->date_income
-        ]);
+        // Logic Store to Income DB
+        $date_input = strtotime($request->date);
+        $month_year_format = date('Y-m', $date_input);
+
+        $income = Income::where('user_id', $request->user_id)
+            ->where('date_income', 'LIKE', '%' . $month_year_format . '%')
+            ->first();
+        $count_data = Income::get()->count();
+
+        if ($income) {
+            // Update table Income 
+            Income::find($income->id)->update([
+                'total' => $income->total + $request->sub_total
+            ]);
+
+            // Store table DetailIncome 
+            DetailIncome::create([
+                'name' => $request->name,
+                'sub_total' => $request->sub_total,
+                'category_id' => $request->category_id,
+                'income_id' => $income->id,
+                'date_income' => $request->date,
+                'description' => $request->description
+            ]);
+        } else {
+            Income::create([
+                'total' => $request->sub_total,
+                'user_id' => $request->user_id,
+                'date_income' => $request->date,
+            ]);
+            DetailIncome::create([
+                'name' => $request->name,
+                'sub_total' => $request->sub_total,
+                'category_id' => $request->category_id,
+                'income_id' => $count_data + 1,
+                'date_income' => $request->date,
+                'description' => $request->description
+            ]);
+        }
+
+        return to_route('dashboard');
     }
 
     public function update(IncomeRequest $request, $id) {
