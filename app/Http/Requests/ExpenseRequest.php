@@ -25,7 +25,7 @@ class ExpenseRequest extends FormRequest
     {
         return [
             'name' => 'required|string|max:255',
-            'price' => 'required|numeric',
+            'sub_total' => 'required|numeric',
             'category_id' => 'required|exists:App\Models\CategoryExpense,id',
             'date' => 'required',
             'description' => 'nullable|string',

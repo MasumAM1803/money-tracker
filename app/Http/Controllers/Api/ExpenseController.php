@@ -119,7 +119,7 @@ class ExpenseController extends Controller
         }
 
         $detail_expense->update($request->all());
-        // return to_route('dashboard');
+        return to_route('dashboard');
     }
 
     public function destroy($id)
