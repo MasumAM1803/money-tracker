@@ -118,8 +118,8 @@ class TrackerController extends Controller
 
         // PROFIT SECTION
         $current_year = Carbon::now()->format('Y');
-        $expense_data = Expense::where('date_expense', 'LIKE', '%' . $current_year . '%')->get();
-        $income_data = Income::where('date_income', 'LIKE', '%' . $current_year . '%')->get();
+        $expense_data = Expense::where('date_expense', 'LIKE', '%' . $current_year . '%')->where('user_id', $user_id)->get();
+        $income_data = Income::where('date_income', 'LIKE', '%' . $current_year . '%')->where('user_id', $user_id)->get();
         $total_expense = null;
         $total_income = null;
 

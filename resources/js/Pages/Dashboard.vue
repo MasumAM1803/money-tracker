@@ -23,7 +23,7 @@ let props = defineProps([
 ]);
 
 function rupiahConverting(val) {
-  return val.toString().replace(/(\d)(?=(\d{3})+(?:\.\d+)?$)/g, "$1.");
+  return val != null ? val.toString().replace(/(\d)(?=(\d{3})+(?:\.\d+)?$)/g, "$1.") : 0;
 }
 
 // Variable for Chart
