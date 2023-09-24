@@ -13,7 +13,7 @@ class IncomeRequest extends FormRequest
      */
     public function authorize()
     {
-        return false;
+        return true;
     }
 
     /**
@@ -27,7 +27,7 @@ class IncomeRequest extends FormRequest
             'name' => 'required|string|max:255',
             'sub_total' => 'required|numeric',
             'category_id' => 'required|exists:App\Models\CategoryIncome,id',
-            'user_id' => 'required|exists:App\Models\User,id',
+            // 'user_id' => 'required|exists:App\Models\User,id',
             'date' => 'required',
             'description' => 'nullable|string',
         ];

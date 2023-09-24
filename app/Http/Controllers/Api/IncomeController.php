@@ -31,8 +31,28 @@ class IncomeController extends Controller
     }
 
     public function update(IncomeRequest $request, $id) {
-        Income::find($id)->update($request->all());
+        $detail_income = DetailIncome::find($id);
+        $date_income = null;
+        $sub_total_gap = abs($detail_income->sub_total - $request->sub_total);
 
+        $get_date = DetailIncome::where('id', $id)->pluck('date_income');
+        foreach ($get_date as $value) {
+            $date = new Carbon($value);
+            $date_income = $date->format('Y-m');
+        }
+
+        $income = Income::where('date_income', 'LIKE', '%' . $date_income . '%')->first();
+        if ($detail_income->sub_total > $request->sub_total) {
+            Income::find($income->id)->update([
+                'total' => $income->total - $sub_total_gap
+            ]);
+        } else {
+            Income::find($income->id)->update([
+                'total' => $income->total + $sub_total_gap
+            ]);
+        }
+
+        $detail_income->update($request->all());
         return to_route('dashboard');
     }
 
