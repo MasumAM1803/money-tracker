@@ -39,60 +39,46 @@ class ExpenseController extends Controller
     public function store(ExpenseRequest $request)
     {
         // Logic Store to Expense DB
-        $expenses_filtered = [];
-        // $type_data = null;
+        $date_input = strtotime($request->date);
+        $month_year_format = date('Y-m', $date_input);
 
-        $dateInput = strtotime($request->date);
-        $dateInput = date('M-Y', $dateInput);
-
-        $expenses = Expense::where('user_id', $request->user_id)->get();
+        $expense = Expense::where('user_id', $request->user_id)
+            ->where('date_expense', 'LIKE', '%' . $month_year_format . '%')
+            ->first();
         $count_data = Expense::get()->count();
 
-        foreach ($expenses as $item) {
-            $date = new Carbon($item->date_expense);
-            $item->date = $date->format('M-Y');
-            // $date_formatted = $date->format('M-Y');
-            if ($item->date == $dateInput) {
-                // array_push($expenses_filtered, $item);
+        if ($expense) {
+            // Update table Expense 
+            Expense::find($expense->id)->update([
+                'total' => $expense->total + $request->sub_total
+            ]);
 
-                // Update table Expense
-                Expense::find($item->id)->update([
-                    'total' => $item->total + $request->price
-                ]);
-
-                // Store table DetailExpense
-                DetailExpense::create([
-                    'name' => $request->name,
-                    'sub_total' => $request->price,
-                    'category_id' => $request->category_id,
-                    'expense_id' => $item->id,
-                    'date_expense' => $request->date,
-                    'description' => $request->description
-                ]);
-            } else {
-                Expense::create([
-                    'total' => $request->price,
-                    'user_id' => $request->user_id,
-                    'date_expense' => $request->date,
-                ]);
-
-                DetailExpense::create([
-                    'name' => $request->name,
-                    'sub_total' => $request->price,
-                    'category_id' => $request->category_id,
-                    'expense_id' => $count_data + 1,
-                    'date_expense' => $request->date,
-                    'description' => $request->description
-                ]);
-
-                // break;
-            }
+            // Store table DetailExpense 
+            DetailExpense::create([
+                'name' => $request->name,
+                'sub_total' => $request->sub_total,
+                'category_id' => $request->category_id,
+                'expense_id' => $expense->id,
+                'date_expense' => $request->date,
+                'description' => $request->description
+            ]);
+        } else {
+            Expense::create([
+                'total' => $request->sub_total,
+                'user_id' => $request->user_id,
+                'date_expense' => $request->date,
+            ]);
+            DetailExpense::create([
+                'name' => $request->name,
+                'sub_total' => $request->sub_total,
+                'category_id' => $request->category_id,
+                'expense_id' => $count_data + 1,
+                'date_expense' => $request->date,
+                'description' => $request->description
+            ]);
         }
 
-        // return gettype($type_data);
-        // return $expenses_filtered;
-        return $request;
-        // return to_route('dashboard');
+        return to_route('dashboard');
     }
 
     public function update(ExpenseRequest $request, $id)
