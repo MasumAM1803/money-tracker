@@ -33,6 +33,12 @@ onMounted(() => {
       console.log(error.res.data);
     });
 });
+
+const submit = () => {
+  form.post(route("expenses.update", props.id), {
+    onFinish: () => form.reset(),
+  });
+};
 </script>
 
 <template>
