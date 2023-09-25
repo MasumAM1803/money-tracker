@@ -74,7 +74,6 @@ const filterFieldExpense = {
 const filterFieldIncome = {
   date: "date_income",
 };
-
 </script>
 
 <template>

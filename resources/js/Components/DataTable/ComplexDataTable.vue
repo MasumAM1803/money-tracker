@@ -168,11 +168,11 @@ function deleteData(id) {
         >
           <option value="all">Choose a Year</option>
           <option
-            v-for="(date, index) in props.dateFilter"
+            v-for="(year, index) in props.dateFilter.year"
             :key="index"
-            :value="date.year"
+            :value="year"
           >
-            {{ date.year }}
+            {{ year }}
           </option>
         </select>
       </div>
@@ -190,11 +190,11 @@ function deleteData(id) {
         >
           <option value="all">Choose a Month</option>
           <option
-            v-for="(date, index) in props.dateFilter"
+            v-for="(month, index) in props.dateFilter.month"
             :key="index"
-            :value="date.month"
+            :value="month"
           >
-            {{ date.month }}
+            {{ month }}
           </option>
         </select>
       </div>
@@ -212,11 +212,11 @@ function deleteData(id) {
         >
           <option value="all">Choose a Day</option>
           <option
-            v-for="(date, index) in props.dateFilter"
+            v-for="(day, index) in props.dateFilter.day"
             :key="index"
-            :value="date.day"
+            :value="day"
           >
-            {{ date.day }}
+            {{ day }}
           </option>
         </select>
       </div>
