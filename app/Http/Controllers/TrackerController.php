@@ -17,6 +17,9 @@ use stdClass;
 
 class TrackerController extends Controller
 {
+
+    function formatDate(){}
+
     public function index()
     {
         $user_id = Auth::id();
@@ -25,6 +28,7 @@ class TrackerController extends Controller
 
         // EXPENSES SECTION
         // Varible for expense
+        // $date_expense_filtered = [];
         $date_expense_filtered = new stdClass;
         $date_expense_filtered->day = [];
         $date_expense_filtered->month = [];
@@ -82,6 +86,10 @@ class TrackerController extends Controller
             foreach ($expenses as $expense) {
                 $temp_date = new Carbon($expense->date_expense);
                 if ($expense->date_expense == $item->date_expense) {
+                    // if (!in_array($item->date_expense, $date_expense_filtered)) {
+                    //     array_push($date_expense_filtered, $item->date_expense);
+                    // }
+
                     if ($item->day == $temp_date->format('d')) {
                         if (!in_array($item->day, $date_expense_filtered->day)) {
                             array_push($date_expense_filtered->day, $item->day);

@@ -74,8 +74,6 @@ const filterFieldExpense = {
 const filterFieldIncome = {
   date: "date_income",
 };
-
-console.log(props.category_expense_filtered)
 </script>
 
 <template>
