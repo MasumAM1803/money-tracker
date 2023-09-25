@@ -18,7 +18,48 @@ use stdClass;
 class TrackerController extends Controller
 {
 
-    function formatDate(){}
+    public function formatDate(){}
+
+    public function separatedDate(){}
+
+    public function getDateFilter($dates, $datas, $date_name){
+        $date_filtered = new stdClass;
+        $date_filtered->day = [];
+        $date_filtered->month = [];
+        $date_filtered->year = [];
+
+        foreach ($dates as $date) {
+            $newDate = new Carbon($date->$date_name);
+            $date->$date_name = $newDate->format('d-M-Y');
+            $date->day = $newDate->format('d');
+            $date->month = $newDate->format('M');
+            $date->year = $newDate->format('Y');
+
+            foreach ($datas as $data) {
+                $temp_date = new Carbon($data->$date_name);
+                if ($data->$date_name == $date->$date_name) {
+
+                    if ($date->day == $temp_date->format('d')) {
+                        if (!in_array($date->day, $date_filtered->day)) {
+                            array_push($date_filtered->day, $date->day);
+                        }
+                    }
+                    if ($date->month == $temp_date->format('M')) {
+                        if (!in_array($date->month, $date_filtered->month)) {
+                            array_push($date_filtered->month, $date->month);
+                        }
+                    }
+                    if ($date->year == $temp_date->format('Y')) {
+                        if (!in_array($date->year, $date_filtered->year)) {
+                            array_push($date_filtered->year, $date->year);
+                        }
+                    }
+                }
+            }
+        }
+
+        return $date_filtered;
+    }
 
     public function index()
     {
@@ -28,11 +69,6 @@ class TrackerController extends Controller
 
         // EXPENSES SECTION
         // Varible for expense
-        // $date_expense_filtered = [];
-        $date_expense_filtered = new stdClass;
-        $date_expense_filtered->day = [];
-        $date_expense_filtered->month = [];
-        $date_expense_filtered->year = [];
         $category_expense_filtered = [];
 
         $expenses = DB::table('expenses AS e')
@@ -76,45 +112,11 @@ class TrackerController extends Controller
             ->select('date_expense')
             ->get();
 
-        foreach ($date_expense as $item) {
-            $date = new Carbon($item->date_expense);
-            $item->date_expense = $date->format('d-M-Y');
-            $item->day = $date->format('d');
-            $item->month = $date->format('M');
-            $item->year = $date->format('Y');
+        $date_expense_filtered = $this->getDateFilter($date_expense, $expenses, "date_expense");
 
-            foreach ($expenses as $expense) {
-                $temp_date = new Carbon($expense->date_expense);
-                if ($expense->date_expense == $item->date_expense) {
-                    // if (!in_array($item->date_expense, $date_expense_filtered)) {
-                    //     array_push($date_expense_filtered, $item->date_expense);
-                    // }
-
-                    if ($item->day == $temp_date->format('d')) {
-                        if (!in_array($item->day, $date_expense_filtered->day)) {
-                            array_push($date_expense_filtered->day, $item->day);
-                        }
-                    }
-                    if ($item->month == $temp_date->format('M')) {
-                        if (!in_array($item->month, $date_expense_filtered->month)) {
-                            array_push($date_expense_filtered->month, $item->month);
-                        }
-                    }
-                    if ($item->year == $temp_date->format('Y')) {
-                        if (!in_array($item->year, $date_expense_filtered->year)) {
-                            array_push($date_expense_filtered->year, $item->year);
-                        }
-                    }
-                }
-            }
-        }
 
         // INCOMES SECTION
         // Varible for income
-        $date_income_filtered = new stdClass;
-        $date_income_filtered->day = [];
-        $date_income_filtered->month = [];
-        $date_income_filtered->year = [];
         $category_income_filtered = [];
 
         $incomes = DB::table('incomes AS i')
@@ -158,34 +160,8 @@ class TrackerController extends Controller
             ->select('date_income')
             ->get();
 
-        foreach ($date_income as $item) {
-            $date = new Carbon($item->date_income);
-            $item->date_income = $date->format('d-M-Y');
-            $item->day = $date->format('d');
-            $item->month = $date->format('M');
-            $item->year = $date->format('Y');
+        $date_income_filtered = $this->getDateFilter($date_income, $incomes, "date_income");
 
-            foreach ($incomes as $income) {
-                $temp_date = new Carbon($income->date_income);
-                if ($income->date_income == $item->date_income) {
-                    if ($item->day == $temp_date->format('d')) {
-                        if (!in_array($item->day, $date_income_filtered->day)) {
-                            array_push($date_income_filtered->day, $item->day);
-                        }
-                    }
-                    if ($item->month == $temp_date->format('M')) {
-                        if (!in_array($item->month, $date_income_filtered->month)) {
-                            array_push($date_income_filtered->month, $item->month);
-                        }
-                    }
-                    if ($item->year == $temp_date->format('Y')) {
-                        if (!in_array($item->year, $date_income_filtered->year)) {
-                            array_push($date_income_filtered->year, $item->year);
-                        }
-                    }
-                }
-            }
-        }
 
 
         // PROFIT SECTION
