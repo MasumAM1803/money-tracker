@@ -20,6 +20,8 @@ class TrackerController extends Controller
     public function index()
     {
         $user_id = Auth::id();
+        $current_year = Carbon::now()->format('Y');
+        $five_years_previously = $current_year - 5;
 
         // EXPENSES SECTION
         $expenses = DB::table('expenses AS e')
@@ -27,6 +29,7 @@ class TrackerController extends Controller
             ->join('detail_expenses AS de', 'e.id', 'de.expense_id')
             ->join('category_expenses AS ce', 'de.category_id', 'ce.id')
             ->where('u.id', $user_id)
+            ->where(DB::raw('YEAR(de.date_expense)'), '>', $five_years_previously)
             ->select(
                 'e.*',
                 'u.*',
@@ -117,7 +120,6 @@ class TrackerController extends Controller
 
 
         // PROFIT SECTION
-        $current_year = Carbon::now()->format('Y');
         $expense_data = Expense::where('date_expense', 'LIKE', '%' . $current_year . '%')->where('user_id', $user_id)->get();
         $income_data = Income::where('date_income', 'LIKE', '%' . $current_year . '%')->where('user_id', $user_id)->get();
         $total_expense = null;
