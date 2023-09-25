@@ -77,6 +77,7 @@ class TrackerController extends Controller
             ->join('detail_incomes AS di', 'i.id', 'di.income_id')
             ->join('category_incomes AS ci', 'di.category_id', 'ci.id')
             ->where('u.id', $user_id)
+            ->where(DB::raw('YEAR(di.date_income)'), '>', $five_years_previously)
             ->select(
                 'i.*',
                 'u.*',
