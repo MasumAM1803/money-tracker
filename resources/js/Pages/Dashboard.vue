@@ -8,11 +8,11 @@ import { ref } from "vue";
 
 let props = defineProps([
   "expenses",
-  "category_expenses",
+  "category_expense_filtered",
   "date_expense",
   "date_expense_filtered",
   "incomes",
-  "category_incomes",
+  "category_income_filtered",
   "date_income",
   "date_income_filtered",
   "total_income",
@@ -74,6 +74,8 @@ const filterFieldExpense = {
 const filterFieldIncome = {
   date: "date_income",
 };
+
+console.log(props.category_expense_filtered)
 </script>
 
 <template>
@@ -204,7 +206,7 @@ const filterFieldIncome = {
             :datas="props.expenses"
             :rowsPerPage="rowsPerPage"
             :dateFilter="date_expense_filtered"
-            :categories="category_expenses"
+            :categories="category_expense_filtered"
             :searchField="searchFieldExpense"
             :routeName="routeNameExpense"
             :filterField="filterFieldExpense"
@@ -222,7 +224,7 @@ const filterFieldIncome = {
             :datas="props.incomes"
             :rowsPerPage="rowsPerPage"
             :dateFilter="date_income_filtered"
-            :categories="category_incomes"
+            :categories="category_income_filtered"
             :searchField="searchFieldIncome"
             :routeName="routeNameIncome"
             :filterField="filterFieldIncome"

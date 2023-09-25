@@ -29,7 +29,7 @@ class TrackerController extends Controller
         $date_expense_filtered->day = [];
         $date_expense_filtered->month = [];
         $date_expense_filtered->year = [];
-        $category_expenses = CategoryExpense::orderBy('name', 'ASC')->get();
+        $category_expense_filtered = [];
 
         $expenses = DB::table('expenses AS e')
             ->join('users AS u', 'e.user_id', 'u.id')
@@ -51,17 +51,27 @@ class TrackerController extends Controller
             ->orderBy('de.date_expense', 'DESC')
             ->get();
 
+        $category_expenses = CategoryExpense::orderBy('name', 'ASC')->get();
+
         // change date_expense format
         foreach ($expenses as $item) {
             $date = new Carbon($item->date_expense);
             $item->date_expense = $date->format('d-M-Y');
+
+            foreach ($category_expenses as $value) {
+                if ($value->id == $item->category_id) {
+                    if (!in_array($value, $category_expense_filtered)) {
+                        array_push($category_expense_filtered, $value);
+                    }
+                }
+            }
         }
+
 
         $date_expense = DetailExpense::orderBy('date_expense', 'DESC')
             ->select('date_expense')
             ->get();
 
-    
         foreach ($date_expense as $item) {
             $date = new Carbon($item->date_expense);
             $item->date_expense = $date->format('d-M-Y');
@@ -97,7 +107,7 @@ class TrackerController extends Controller
         $date_income_filtered->day = [];
         $date_income_filtered->month = [];
         $date_income_filtered->year = [];
-        $category_incomes = CategoryIncome::orderBy('name', 'ASC')->get();
+        $category_income_filtered = [];
 
         $incomes = DB::table('incomes AS i')
             ->join('users AS u', 'i.user_id', 'u.id')
@@ -119,14 +129,26 @@ class TrackerController extends Controller
             ->orderBy('di.date_income', 'DESC')
             ->get();
 
-        $date_income = DetailIncome::orderBy('date_income', 'DESC')
-            ->select('date_income')
-            ->get();
+
+        $category_incomes = CategoryIncome::orderBy('name', 'ASC')->get();
 
         foreach ($incomes as $item) {
             $date = new Carbon($item->date_income);
             $item->date_income = $date->format('d-M-Y');
+
+            foreach ($category_incomes as $value) {
+                if ($value->id == $item->category_id) {
+                    if (!in_array($value, $category_income_filtered)) {
+                        array_push($category_income_filtered, $value);
+                    }
+                }
+            }
         }
+
+
+        $date_income = DetailIncome::orderBy('date_income', 'DESC')
+            ->select('date_income')
+            ->get();
 
         foreach ($date_income as $item) {
             $date = new Carbon($item->date_income);
@@ -347,11 +369,11 @@ class TrackerController extends Controller
         // return $date_expense_filtered;
         return Inertia::render('Dashboard', compact(
             'expenses',
-            'category_expenses',
+            'category_expense_filtered',
             'date_expense',
             'date_expense_filtered',
             'incomes',
-            'category_incomes',
+            'category_income_filtered',
             'date_income',
             'date_income_filtered',
             'total_income',
