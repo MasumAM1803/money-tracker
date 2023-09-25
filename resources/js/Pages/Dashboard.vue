@@ -65,8 +65,8 @@ let headerIncomes = [
   { text: "Operation", value: "operation", width: 40 },
 ];
 
-const searchFieldExpense = ["name_expenses", "category_name"];
-const searchFieldIncome = ["name_incomes", "category_name"];
+const searchFieldExpense = ["name_expenses", "category_name", "description"];
+const searchFieldIncome = ["name_incomes", "category_name", "description"];
 
 const filterFieldExpense = {
   date: "date_expense",
@@ -208,6 +208,7 @@ const filterFieldIncome = {
             :searchField="searchFieldExpense"
             :routeName="routeNameExpense"
             :filterField="filterFieldExpense"
+            :collapseButton="'collapse-filter-expense'"
           />
         </div>
         <div
@@ -225,6 +226,7 @@ const filterFieldIncome = {
             :searchField="searchFieldIncome"
             :routeName="routeNameIncome"
             :filterField="filterFieldIncome"
+            :collapseButton="'collapse-filter-income'"
           />
         </div>
       </div>
