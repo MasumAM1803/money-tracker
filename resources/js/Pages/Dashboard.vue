@@ -7,30 +7,39 @@ import { Head } from "@inertiajs/vue3";
 import { ref } from "vue";
 
 let props = defineProps([
-  "expenses",
-  "category_expense_filtered",
-  "date_expense",
-  "date_expense_filtered",
   "incomes",
+  "expenses",
   "category_income_filtered",
+  "category_expense_filtered",
   "date_income",
+  "date_expense",
   "date_income_filtered",
-  "total_income",
-  "total_expense",
-  "profit",
+  "date_expense_filtered",
+  "total_income_current_year",
+  "total_expense_current_year",
+  "profit_current_year",
+  "total_profit",
+  "loan",
   "result_income",
   "result_expense",
 ]);
 
 function rupiahConverting(val) {
-  return val != null ? val.toString().replace(/(\d)(?=(\d{3})+(?:\.\d+)?$)/g, "$1.") : 0;
+  return val != null
+    ? val.toString().replace(/(\d)(?=(\d{3})+(?:\.\d+)?$)/g, "$1.")
+    : 0;
+}
+
+// Check if have debt or not
+if (props.profit_current_year - props.total_expense) {
 }
 
 // Variable for Chart
-let profit = rupiahConverting(props.profit);
-let incomes = rupiahConverting(props.total_income);
-let expenses = rupiahConverting(props.total_expense);
-
+let profit = rupiahConverting(props.profit_current_year);
+let total_profit = rupiahConverting(props.total_profit);
+let loan = rupiahConverting(props.loan);
+let incomes = rupiahConverting(props.total_income_current_year);
+let expenses = rupiahConverting(props.total_expense_current_year);
 
 // Variable for DataTable
 let rowsPerPage = 10;
@@ -89,25 +98,49 @@ const filterFieldIncome = {
     <Container>
       <div class="border-b border-gray-200 dark:border-gray-700">
         <div class="aspect-w-16 aspect-h-7 mb-8">
-          <div>
+          <div class="mb-6">
             <div
-              class="flex justify-between border-gray-200 border-b dark:border-gray-700 pb-3"
+              class="grid grid-cols-2 items-end border-gray-200 border-b dark:border-gray-700 pb-5"
             >
-              <dl>
+            <dl>
+                <dt
+                  class="text-base font-normal text-gray-500 dark:text-gray-400 pb-1"
+                >
+                  Balance
+                </dt>
+                <dd
+                  class="leading-none text-3xl font-bold text-gray-900 dark:text-white"
+                >
+                  Rp {{ total_profit }}
+                </dd>
+              </dl>
+              <dl class="justify-self-end" :class="loan == 0 ? 'hidden' : 'block'">
+                <dt
+                  class="text-sm font-normal text-gray-500 dark:text-gray-400 pb-1"
+                >
+                  Last Year's Debt
+                </dt>
+                <dd
+                  class="leading-none text-lg font-bold text-red-700 dark:text-red-500"
+                >
+                  -Rp {{ loan }}
+                </dd>
+              </dl>
+            </div>
+            <div class="grid md:grid-cols-3 grid-cols-4 py-3">
+              <dl class="md:col-span-1 col-span-4 md:mb-0 mb-3">
                 <dt
                   class="text-base font-normal text-gray-500 dark:text-gray-400 pb-1"
                 >
                   Profit this year
                 </dt>
                 <dd
-                  class="leading-none text-3xl font-bold text-gray-900 dark:text-white"
+                  class="leading-none text-xl font-extrabold text-green-600 dark:text-green-400"
                 >
                   Rp {{ profit }}
                 </dd>
               </dl>
-            </div>
-            <div class="grid grid-cols-2 py-3">
-              <dl>
+              <dl class="md:justify-self-center md:col-span-1 col-span-2">
                 <dt
                   class="text-base font-normal text-gray-500 dark:text-gray-400 pb-1"
                 >
@@ -119,7 +152,7 @@ const filterFieldIncome = {
                   Rp {{ incomes }}
                 </dd>
               </dl>
-              <dl>
+              <dl class="justify-self-end md:col-span-1 col-span-2">
                 <dt
                   class="text-base font-normal text-gray-500 dark:text-gray-400 pb-1"
                 >

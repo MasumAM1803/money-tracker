@@ -18,11 +18,47 @@ use stdClass;
 class TrackerController extends Controller
 {
 
-    public function formatDate(){}
+    public function formatDate($datas)
+    {
+        foreach ($datas as $data) {
+            $date = new Carbon($data->date);
+            $data->date = $date->format('d-M-Y');
+        }
 
-    public function separatedDate(){}
+        return $datas;
+    }
 
-    public function getDateFilter($dates, $datas){
+    public function separatedDate($dates)
+    {
+        $date_filtered = new stdClass;
+        $date_filtered->day = [];
+        $date_filtered->month = [];
+        $date_filtered->year = [];
+
+        foreach ($dates as $date) {
+            $newDate = new Carbon($date->date);
+            $date->date = $newDate->format('d-M-Y');
+            $date->day = $newDate->format('d');
+            $date->month = $newDate->format('M');
+            $date->year = $newDate->format('Y');
+        }
+
+        return $date_filtered;
+    }
+
+    public function totalPrice($datas)
+    {
+        $total = null;
+
+        foreach ($datas as $value) {
+            $total = $total + $value->total;
+        }
+
+        return $total;
+    }
+
+    public function getDateFilter($dates, $datas)
+    {
         $date_filtered = new stdClass;
         $date_filtered->day = [];
         $date_filtered->month = [];
@@ -61,6 +97,113 @@ class TrackerController extends Controller
         return $date_filtered;
     }
 
+    public function getCategoryFilter($categories, $datas)
+    {
+        $category_filtered = [];
+
+        foreach ($datas as $data) {
+            foreach ($categories as $category) {
+                if ($category->id == $data->category_id) {
+                    if (!in_array($category, $category_filtered)) {
+                        array_push($category_filtered, $category);
+                    }
+                }
+            }
+        }
+
+        return $category_filtered;
+    }
+
+    public function getDateChart($datas)
+    {
+        $chart_result = [
+            (object) ['x' => 'Jan', 'y' => 0],
+            (object) ['x' => 'Feb', 'y' => 0],
+            (object) ['x' => 'Mar', 'y' => 0],
+            (object) ['x' => 'Apr', 'y' => 0],
+            (object) ['x' => 'May', 'y' => 0],
+            (object) ['x' => 'Jun', 'y' => 0],
+            (object) ['x' => 'Jul', 'y' => 0],
+            (object) ['x' => 'Aug', 'y' => 0],
+            (object) ['x' => 'Sep', 'y' => 0],
+            (object) ['x' => 'Oct', 'y' => 0],
+            (object) ['x' => 'Nov', 'y' => 0],
+            (object) ['x' => 'Dec', 'y' => 0],
+        ];
+
+        foreach ($datas as $data) {
+            $chart_data = new stdClass;
+            $date = new Carbon($data->date);
+            $data->date = $date->format('M');
+            switch ($data->date) {
+                case 'Jan':
+                    $chart_data->x = 'Jan';
+                    $chart_data->y = $data->total;
+                    data_set($chart_result, 0, $chart_data);
+                    break;
+                case 'Feb':
+                    $chart_data->x = 'Feb';
+                    $chart_data->y = $data->total;
+                    data_set($chart_result, 1, $chart_data);
+                    break;
+                case 'Mar':
+                    $chart_data->x = 'Mar';
+                    $chart_data->y = $data->total;
+                    data_set($chart_result, 2, $chart_data);
+                    break;
+                case 'Apr':
+                    $chart_data->x = 'Apr';
+                    $chart_data->y = $data->total;
+                    data_set($chart_result, 3, $chart_data);
+                    break;
+                case 'May':
+                    $chart_data->x = 'May';
+                    $chart_data->y = $data->total;
+                    data_set($chart_result, 4, $chart_data);
+                    break;
+                case 'Jun':
+                    $chart_data->x = 'Jun';
+                    $chart_data->y = $data->total;
+                    data_set($chart_result, 5, $chart_data);
+                    break;
+                case 'Jul':
+                    $chart_data->x = 'Jul';
+                    $chart_data->y = $data->total;
+                    data_set($chart_result, 6, $chart_data);
+                    break;
+                case 'Aug':
+                    $chart_data->x = 'Aug';
+                    $chart_data->y = $data->total;
+                    data_set($chart_result, 7, $chart_data);
+                    break;
+                case 'Sep':
+                    $chart_data->x = 'Sep';
+                    $chart_data->y = $data->total;
+                    data_set($chart_result, 8, $chart_data);
+                    break;
+                case 'Oct':
+                    $chart_data->x = 'Oct';
+                    $chart_data->y = $data->total;
+                    data_set($chart_result, 9, $chart_data);
+                    break;
+                case 'Nov':
+                    $chart_data->x = 'Nov';
+                    $chart_data->y = $data->total;
+                    data_set($chart_result, 10, $chart_data);
+                    break;
+                case 'Dec':
+                    $chart_data->x = 'Dec';
+                    $chart_data->y = $data->total;
+                    data_set($chart_result, 11, $chart_data);
+                    break;
+                default:
+                    break;
+            }
+        }
+
+        return $chart_result;
+    }
+
     public function index()
     {
         $user_id = Auth::id();
@@ -68,9 +211,6 @@ class TrackerController extends Controller
         $five_years_previously = $current_year - 5;
 
         // EXPENSES SECTION
-        // Varible for expense
-        $category_expense_filtered = [];
-
         $expenses = DB::table('expenses AS e')
             ->join('users AS u', 'e.user_id', 'u.id')
             ->join('detail_expenses AS de', 'e.id', 'de.expense_id')
@@ -91,34 +231,21 @@ class TrackerController extends Controller
             ->orderBy('de.date', 'DESC')
             ->get();
 
+        // change date format
+        $this->formatDate($expenses);
+
+        // Get Category Data for Filter
         $category_expenses = CategoryExpense::orderBy('name', 'ASC')->get();
+        $category_expense_filtered = $this->getCategoryFilter($category_expenses, $expenses);
 
-        // change date_expense format
-        foreach ($expenses as $item) {
-            $date = new Carbon($item->date);
-            $item->date = $date->format('d-M-Y');
-
-            foreach ($category_expenses as $value) {
-                if ($value->id == $item->category_id) {
-                    if (!in_array($value, $category_expense_filtered)) {
-                        array_push($category_expense_filtered, $value);
-                    }
-                }
-            }
-        }
-
-
+        // Get Date Data for Filter
         $date_expense = DetailExpense::orderBy('date', 'DESC')
             ->select('date')
             ->get();
-
         $date_expense_filtered = $this->getDateFilter($date_expense, $expenses);
 
 
         // INCOMES SECTION
-        // Varible for income
-        $category_income_filtered = [];
-
         $incomes = DB::table('incomes AS i')
             ->join('users AS u', 'i.user_id', 'u.id')
             ->join('detail_incomes AS di', 'i.id', 'di.income_id')
@@ -139,230 +266,68 @@ class TrackerController extends Controller
             ->orderBy('di.date', 'DESC')
             ->get();
 
+        // change date format
+        $this->formatDate($incomes);
 
+        // Get Category Data for Filter
         $category_incomes = CategoryIncome::orderBy('name', 'ASC')->get();
+        $category_income_filtered = $this->getCategoryFilter($category_incomes, $incomes);
 
-        foreach ($incomes as $item) {
-            $date = new Carbon($item->date);
-            $item->date = $date->format('d-M-Y');
-
-            foreach ($category_incomes as $value) {
-                if ($value->id == $item->category_id) {
-                    if (!in_array($value, $category_income_filtered)) {
-                        array_push($category_income_filtered, $value);
-                    }
-                }
-            }
-        }
-
-
+        // Get Date Data for Filter
         $date_income = DetailIncome::orderBy('date', 'DESC')
             ->select('date')
             ->get();
-
         $date_income_filtered = $this->getDateFilter($date_income, $incomes);
 
 
-
         // PROFIT SECTION
-        $expense_data = Expense::where('date', 'LIKE', '%' . $current_year . '%')->where('user_id', $user_id)->get();
-        $income_data = Income::where('date', 'LIKE', '%' . $current_year . '%')->where('user_id', $user_id)->get();
-        $total_expense = null;
-        $total_income = null;
+        // $data_total_expenses = Expense::where('user_id', $user_id)->get();
+        // $data_total_incomes = Income::where('user_id', $user_id)->get();
+        $datas_expense_last_year = Expense::where('user_id', $user_id)->where(DB::raw('YEAR(date)'), '!=', $current_year)->get();
+        $datas_income_last_year = Income::where('user_id', $user_id)->where(DB::raw('YEAR(date)'), '!=', $current_year)->get();
+        
+        $expenses_current_year = Expense::where('date', 'LIKE', '%' . $current_year . '%')->where('user_id', $user_id)->get();
+        $incomes_current_year = Income::where('date', 'LIKE', '%' . $current_year . '%')->where('user_id', $user_id)->get();
+        
+        $total_expense_current_year = $this->totalPrice($expenses_current_year);
+        $total_income_current_year = $this->totalPrice($incomes_current_year);
+        $profit_current_year = $total_income_current_year - $total_expense_current_year;
 
-        foreach ($expense_data as $value) {
-            $total_expense = $total_expense + $value->total;
+        $total_expense_last_year = $this->totalPrice($datas_expense_last_year);
+        $total_income_last_year = $this->totalPrice($datas_income_last_year);
+        $total_profit_last_year = $total_income_last_year - $total_expense_last_year;
+        
+        // $total_expense = $this->totalPrice($data_total_expenses);
+        // $total_income = $this->totalPrice($data_total_incomes);
+        $total_profit = $total_profit_last_year + $profit_current_year;
+
+        $loan = 0;
+        // Check if have debt or not
+        if ($total_profit_last_year < 0) {
+            $loan = abs($total_profit_last_year);
         }
-        foreach ($income_data as $value) {
-            $total_income = $total_income + $value->total;
-        }
-        $profit = $total_income - $total_expense;
 
         // CHART DATA SECTION
-        // Variable for chart
-        $result_income = [
-            (object) ['x' => 'Jan', 'y' => 0],
-            (object) ['x' => 'Feb', 'y' => 0],
-            (object) ['x' => 'Mar', 'y' => 0],
-            (object) ['x' => 'Apr', 'y' => 0],
-            (object) ['x' => 'May', 'y' => 0],
-            (object) ['x' => 'Jun', 'y' => 0],
-            (object) ['x' => 'Jul', 'y' => 0],
-            (object) ['x' => 'Aug', 'y' => 0],
-            (object) ['x' => 'Sep', 'y' => 0],
-            (object) ['x' => 'Oct', 'y' => 0],
-            (object) ['x' => 'Nov', 'y' => 0],
-            (object) ['x' => 'Dec', 'y' => 0],
-        ];
-        $result_expense = [
-            (object) ['x' => 'Jan', 'y' => 0],
-            (object) ['x' => 'Feb', 'y' => 0],
-            (object) ['x' => 'Mar', 'y' => 0],
-            (object) ['x' => 'Apr', 'y' => 0],
-            (object) ['x' => 'May', 'y' => 0],
-            (object) ['x' => 'Jun', 'y' => 0],
-            (object) ['x' => 'Jul', 'y' => 0],
-            (object) ['x' => 'Aug', 'y' => 0],
-            (object) ['x' => 'Sep', 'y' => 0],
-            (object) ['x' => 'Oct', 'y' => 0],
-            (object) ['x' => 'Nov', 'y' => 0],
-            (object) ['x' => 'Dec', 'y' => 0],
-        ];
-
-        foreach ($expense_data as $value) {
-            $expense_chart = new stdClass;
-            $date = new Carbon($value->date);
-            $value->date = $date->format('M');
-            switch ($value->date) {
-                case 'Jan':
-                    $expense_chart->x = 'Jan';
-                    $expense_chart->y = $value->total;
-                    data_set($result_expense, 0, $expense_chart);
-                    break;
-                case 'Feb':
-                    $expense_chart->x = 'Feb';
-                    $expense_chart->y = $value->total;
-                    data_set($result_expense, 1, $expense_chart);
-                    break;
-                case 'Mar':
-                    $expense_chart->x = 'Mar';
-                    $expense_chart->y = $value->total;
-                    data_set($result_expense, 2, $expense_chart);
-                    break;
-                case 'Apr':
-                    $expense_chart->x = 'Apr';
-                    $expense_chart->y = $value->total;
-                    data_set($result_expense, 3, $expense_chart);
-                    break;
-                case 'May':
-                    $expense_chart->x = 'May';
-                    $expense_chart->y = $value->total;
-                    data_set($result_expense, 4, $expense_chart);
-                    break;
-                case 'Jun':
-                    $expense_chart->x = 'Jun';
-                    $expense_chart->y = $value->total;
-                    data_set($result_expense, 5, $expense_chart);
-                    break;
-                case 'Jul':
-                    $expense_chart->x = 'Jul';
-                    $expense_chart->y = $value->total;
-                    data_set($result_expense, 6, $expense_chart);
-                    break;
-                case 'Aug':
-                    $expense_chart->x = 'Aug';
-                    $expense_chart->y = $value->total;
-                    data_set($result_expense, 7, $expense_chart);
-                    break;
-                case 'Sep':
-                    $expense_chart->x = 'Sep';
-                    $expense_chart->y = $value->total;
-                    data_set($result_expense, 8, $expense_chart);
-                    break;
-                case 'Oct':
-                    $expense_chart->x = 'Oct';
-                    $expense_chart->y = $value->total;
-                    data_set($result_expense, 9, $expense_chart);
-                    break;
-                case 'Nov':
-                    $expense_chart->x = 'Nov';
-                    $expense_chart->y = $value->total;
-                    data_set($result_expense, 10, $expense_chart);
-                    break;
-                case 'Dec':
-                    $expense_chart->x = 'Dec';
-                    $expense_chart->y = $value->total;
-                    data_set($result_expense, 11, $expense_chart);
-                    break;
-                default:
-                    break;
-            }
-        }
-
-        foreach ($income_data as $value) {
-            $income_chart = new stdClass;
-            $date = new Carbon($value->date);
-            $value->date = $date->format('M');
-            switch ($value->date) {
-                case 'Jan':
-                    $income_chart->x = 'Jan';
-                    $income_chart->y = $value->total;
-                    data_set($result_income, 0, $income_chart);
-                    break;
-                case 'Feb':
-                    $income_chart->x = 'Feb';
-                    $income_chart->y = $value->total;
-                    data_set($result_income, 1, $income_chart);
-                    break;
-                case 'Mar':
-                    $income_chart->x = 'Mar';
-                    $income_chart->y = $value->total;
-                    data_set($result_income, 2, $income_chart);
-                    break;
-                case 'Apr':
-                    $income_chart->x = 'Apr';
-                    $income_chart->y = $value->total;
-                    data_set($result_income, 3, $income_chart);
-                    break;
-                case 'May':
-                    $income_chart->x = 'May';
-                    $income_chart->y = $value->total;
-                    data_set($result_income, 4, $income_chart);
-                    break;
-                case 'Jun':
-                    $income_chart->x = 'Jun';
-                    $income_chart->y = $value->total;
-                    data_set($result_income, 5, $income_chart);
-                    break;
-                case 'Jul':
-                    $income_chart->x = 'Jul';
-                    $income_chart->y = $value->total;
-                    data_set($result_income, 6, $income_chart);
-                    break;
-                case 'Aug':
-                    $income_chart->x = 'Aug';
-                    $income_chart->y = $value->total;
-                    data_set($result_income, 7, $income_chart);
-                    break;
-                case 'Sep':
-                    $income_chart->x = 'Sep';
-                    $income_chart->y = $value->total;
-                    data_set($result_income, 8, $income_chart);
-                    break;
-                case 'Oct':
-                    $income_chart->x = 'Oct';
-                    $income_chart->y = $value->total;
-                    data_set($result_income, 9, $income_chart);
-                    break;
-                case 'Nov':
-                    $income_chart->x = 'Nov';
-                    $income_chart->y = $value->total;
-                    data_set($result_income, 10, $income_chart);
-                    break;
-                case 'Dec':
-                    $income_chart->x = 'Dec';
-                    $income_chart->y = $value->total;
-                    data_set($result_income, 11, $income_chart);
-                    break;
-                default:
-                    break;
-            }
-        }
+        $result_income = $this->getDateChart($incomes_current_year);
+        $result_expense = $this->getDateChart($expenses_current_year);
+    
 
         // ========================================== //
-        // return $date_expense_filtered;
+        // return $total_profit_last_year;
         return Inertia::render('Dashboard', compact(
-            'expenses',
-            'category_expense_filtered',
-            'date_expense',
-            'date_expense_filtered',
             'incomes',
+            'expenses',
             'category_income_filtered',
+            'category_expense_filtered',
             'date_income',
+            'date_expense',
             'date_income_filtered',
-            'total_income',
-            'total_expense',
-            'profit',
+            'date_expense_filtered',
+            'total_income_current_year',
+            'total_expense_current_year',
+            'profit_current_year',
+            'total_profit',
+            'loan',
             'result_income',
             'result_expense',
         ));
