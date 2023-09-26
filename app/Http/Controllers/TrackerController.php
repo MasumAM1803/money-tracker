@@ -281,8 +281,6 @@ class TrackerController extends Controller
 
 
         // PROFIT SECTION
-        // $data_total_expenses = Expense::where('user_id', $user_id)->get();
-        // $data_total_incomes = Income::where('user_id', $user_id)->get();
         $datas_expense_last_year = Expense::where('user_id', $user_id)->where(DB::raw('YEAR(date)'), '!=', $current_year)->get();
         $datas_income_last_year = Income::where('user_id', $user_id)->where(DB::raw('YEAR(date)'), '!=', $current_year)->get();
         
@@ -297,8 +295,6 @@ class TrackerController extends Controller
         $total_income_last_year = $this->totalPrice($datas_income_last_year);
         $total_profit_last_year = $total_income_last_year - $total_expense_last_year;
         
-        // $total_expense = $this->totalPrice($data_total_expenses);
-        // $total_income = $this->totalPrice($data_total_incomes);
         $total_profit = $total_profit_last_year + $profit_current_year;
 
         $loan = 0;

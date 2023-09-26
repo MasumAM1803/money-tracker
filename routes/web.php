@@ -31,7 +31,7 @@ Route::get('/future-feature', function () {
 })->name('future-feature');
 
 
-Route::middleware('auth', 'user-access:admin')->group(function () {
+Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [TrackerController::class, 'index'])->name('dashboard');
 
     // Route::get('/tracker', [TrackerController::class, 'index'])->name('tracker.index');
