@@ -24,7 +24,7 @@ class DetailIncomeFactory extends Factory
             'sub_total' => fake()->numberBetween(500, 1000000),
             'category_id' => CategoryIncome::all()->count(),
             'income_id' => Income::all()->count(),
-            'date_income' => $this->faker->dateTime()
+            'date' => $this->faker->dateTime()
         ];
     }
 }

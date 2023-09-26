@@ -20,7 +20,7 @@ class IncomeFactory extends Factory
         return [
             'total' => fake()->numberBetween(500, 1000000),
             'user_id' => User::all()->count(),
-            'date_income' => $this->faker->dateTime(),
+            'date' => $this->faker->dateTime(),
         ];
     }
 }

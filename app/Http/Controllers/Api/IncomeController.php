@@ -28,7 +28,7 @@ class IncomeController extends Controller
         $month_year_format = date('Y-m', $date_input);
 
         $income = Income::where('user_id', $request->user_id)
-            ->where('date_income', 'LIKE', '%' . $month_year_format . '%')
+            ->where('date', 'LIKE', '%' . $month_year_format . '%')
             ->first();
         $count_data = Income::get()->count();
 
@@ -44,21 +44,21 @@ class IncomeController extends Controller
                 'sub_total' => $request->sub_total,
                 'category_id' => $request->category_id,
                 'income_id' => $income->id,
-                'date_income' => $request->date,
+                'date' => $request->date,
                 'description' => $request->description
             ]);
         } else {
             Income::create([
                 'total' => $request->sub_total,
                 'user_id' => $request->user_id,
-                'date_income' => $request->date,
+                'date' => $request->date,
             ]);
             DetailIncome::create([
                 'name' => $request->name,
                 'sub_total' => $request->sub_total,
                 'category_id' => $request->category_id,
                 'income_id' => $count_data + 1,
-                'date_income' => $request->date,
+                'date' => $request->date,
                 'description' => $request->description
             ]);
         }
@@ -71,13 +71,13 @@ class IncomeController extends Controller
         $date_income = null;
         $sub_total_gap = abs($detail_income->sub_total - $request->sub_total);
 
-        $get_date = DetailIncome::where('id', $id)->pluck('date_income');
+        $get_date = DetailIncome::where('id', $id)->pluck('date');
         foreach ($get_date as $value) {
             $date = new Carbon($value);
             $date_income = $date->format('Y-m');
         }
 
-        $income = Income::where('date_income', 'LIKE', '%' . $date_income . '%')->first();
+        $income = Income::where('date', 'LIKE', '%' . $date_income . '%')->first();
         if ($detail_income->sub_total > $request->sub_total) {
             Income::find($income->id)->update([
                 'total' => $income->total - $sub_total_gap
@@ -98,7 +98,7 @@ class IncomeController extends Controller
         $temp_total = $detail_income->sub_total;
         $date_income = null;
 
-        $get_date = DetailIncome::where('id', $id)->pluck('date_income');
+        $get_date = DetailIncome::where('id', $id)->pluck('date');
         foreach ($get_date as $value) {
             $date = new Carbon($value);
             $date_income = $date->format('Y-m');
@@ -106,19 +106,19 @@ class IncomeController extends Controller
 
         $detail_income->delete();
 
-        if (DetailIncome::where('date_income', 'LIKE', '%'.$date_income.'%')->exists()) {
-            $income = Income::where('date_income', 'LIKE', '%'.$date_income.'%')->first();
+        if (DetailIncome::where('date', 'LIKE', '%'.$date_income.'%')->exists()) {
+            $income = Income::where('date', 'LIKE', '%'.$date_income.'%')->first();
             Income::find($income->id)->update([
                 'total' => $income->total - $temp_total
             ]);
         } else {
-            $income = Income::where('date_income', 'LIKE', '%'.$date_income.'%')->first();
+            $income = Income::where('date', 'LIKE', '%'.$date_income.'%')->first();
             // METHOD 1
             Income::find($income->id)->update([
                 'total' => 0
             ]);
             // METHOD 2
-            // Income::find($date_income)->delete();
+            // Income::find($date)->delete();
         }
 
         return to_route('dashboard');

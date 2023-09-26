@@ -43,7 +43,7 @@ class ExpenseController extends Controller
         $month_year_format = date('Y-m', $date_input);
 
         $expense = Expense::where('user_id', $request->user_id)
-            ->where('date_expense', 'LIKE', '%' . $month_year_format . '%')
+            ->where('date', 'LIKE', '%' . $month_year_format . '%')
             ->first();
         $count_data = Expense::get()->count();
 
@@ -59,21 +59,21 @@ class ExpenseController extends Controller
                 'sub_total' => $request->sub_total,
                 'category_id' => $request->category_id,
                 'expense_id' => $expense->id,
-                'date_expense' => $request->date,
+                'date' => $request->date,
                 'description' => $request->description
             ]);
         } else {
             Expense::create([
                 'total' => $request->sub_total,
                 'user_id' => $request->user_id,
-                'date_expense' => $request->date,
+                'date' => $request->date,
             ]);
             DetailExpense::create([
                 'name' => $request->name,
                 'sub_total' => $request->sub_total,
                 'category_id' => $request->category_id,
                 'expense_id' => $count_data + 1,
-                'date_expense' => $request->date,
+                'date' => $request->date,
                 'description' => $request->description
             ]);
         }
@@ -87,13 +87,13 @@ class ExpenseController extends Controller
         $date_expense = null;
         $sub_total_gap = abs($detail_expense->sub_total - $request->sub_total);
 
-        $get_date = DetailExpense::where('id', $id)->pluck('date_expense');
+        $get_date = DetailExpense::where('id', $id)->pluck('date');
         foreach ($get_date as $value) {
             $date = new Carbon($value);
             $date_expense = $date->format('Y-m');
         }
 
-        $expense = Expense::where('date_expense', 'LIKE', '%' . $date_expense . '%')->first();
+        $expense = Expense::where('date', 'LIKE', '%' . $date_expense . '%')->first();
         if ($detail_expense->sub_total > $request->sub_total) {
             Expense::find($expense->id)->update([
                 'total' => $expense->total - $sub_total_gap
@@ -114,7 +114,7 @@ class ExpenseController extends Controller
         $temp_total = $detail_expense->sub_total;
         $date_expense = null;
 
-        $get_date = DetailExpense::where('id', $id)->pluck('date_expense');
+        $get_date = DetailExpense::where('id', $id)->pluck('date');
         foreach ($get_date as $value) {
             $date = new Carbon($value);
             $date_expense = $date->format('Y-m');
@@ -122,21 +122,21 @@ class ExpenseController extends Controller
 
         $detail_expense->delete();
         // $date_expense = '2014-04';
-        // $expense = Expense::where('date_expense', 'LIKE', '%'.$date_expense.'%')->first();
+        // $expense = Expense::where('date', 'LIKE', '%'.$date.'%')->first();
 
-        if (DetailExpense::where('date_expense', 'LIKE', '%' . $date_expense . '%')->exists()) {
-            $expense = Expense::where('date_expense', 'LIKE', '%' . $date_expense . '%')->first();
+        if (DetailExpense::where('date', 'LIKE', '%' . $date_expense . '%')->exists()) {
+            $expense = Expense::where('date', 'LIKE', '%' . $date_expense . '%')->first();
             Expense::find($expense->id)->update([
                 'total' => $expense->total - $temp_total
             ]);
         } else {
-            $expense = Expense::where('date_expense', 'LIKE', '%' . $date_expense . '%')->first();
+            $expense = Expense::where('date', 'LIKE', '%' . $date_expense . '%')->first();
             // METHOD 1
             Expense::find($expense->id)->update([
                 'total' => 0
             ]);
             // METHOD 2
-            // Expense::find($date_expense)->delete();
+            // Expense::find($date)->delete();
         }
         return to_route('dashboard');
     }

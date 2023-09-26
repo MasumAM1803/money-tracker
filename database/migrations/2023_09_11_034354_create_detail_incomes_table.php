@@ -20,7 +20,7 @@ return new class extends Migration
             $table->decimal('sub_total', 20, 0)->default(0);
             $table->tinyInteger('category_id');
             $table->tinyInteger('income_id');
-            $table->dateTime('date_income');
+            $table->dateTime('date');
             $table->timestamps();
         });
     }

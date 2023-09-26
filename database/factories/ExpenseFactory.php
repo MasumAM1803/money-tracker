@@ -20,7 +20,7 @@ class ExpenseFactory extends Factory
         return [
             'total' => fake()->numberBetween(500, 1000000),
             'user_id' => User::all()->count(),
-            'date_expense' => $this->faker->dateTime(),
+            'date' => $this->faker->dateTime(),
         ];
     }
 }

@@ -24,7 +24,7 @@ class DetailExpenseFactory extends Factory
             'sub_total' => fake()->numberBetween(500, 1000000),
             'category_id' => CategoryExpense::all()->count(),
             'expense_id' => Expense::all()->count(),
-            'date_expense' => $this->faker->dateTime()
+            'date' => $this->faker->dateTime()
         ];
     }
 }

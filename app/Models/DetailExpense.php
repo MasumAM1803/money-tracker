@@ -15,7 +15,7 @@ class DetailExpense extends Model
         'sub_total',
         'category_id',
         'expense_id',
-        'date_expense'
+        'date'
     ];
 
     public function expense() {

@@ -18,7 +18,7 @@ return new class extends Migration
             $table->id();
             $table->decimal('total', 20, 0)->default(0);
             $table->tinyInteger('user_id');
-            $table->dateTime('date_expense');
+            $table->dateTime('date');
             $table->timestamps();
         });
     }

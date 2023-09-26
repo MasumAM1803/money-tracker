@@ -12,7 +12,7 @@ class Income extends Model
     protected $fillable = [
         'total',
         'user_id',
-        'date_income'
+        'date'
     ];
 
     public function user() {

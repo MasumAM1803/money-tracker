@@ -15,7 +15,7 @@ class DetailIncome extends Model
         'sub_total',
         'category_id',
         'income_id',
-        'date_income'
+        'date'
     ];
 
     public function income() {

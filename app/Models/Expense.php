@@ -12,7 +12,7 @@ class Expense extends Model
     protected $fillable = [
         'total',
         'user_id',
-        'date_expense',
+        'date',
     ];
 
     public function user() {

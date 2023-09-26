@@ -49,7 +49,7 @@ let routeNameIncome = {
 };
 
 let headerExpenses = [
-  { text: "DATE", value: "date_expense", sortable: true },
+  { text: "DATE", value: "date", sortable: true },
   { text: "NAME", value: "name_expenses" },
   { text: "DESCRIPTION", value: "description" },
   { text: "SUB TOTAL", value: "sub_total", sortable: true },
@@ -57,7 +57,7 @@ let headerExpenses = [
   { text: "Operation", value: "operation", width: 40 },
 ];
 let headerIncomes = [
-  { text: "DATE", value: "date_income", sortable: true },
+  { text: "DATE", value: "date", sortable: true },
   { text: "NAME", value: "name_incomes" },
   { text: "DESCRIPTION", value: "description" },
   { text: "SUB TOTAL", value: "sub_total", sortable: true },
@@ -69,10 +69,10 @@ const searchFieldExpense = ["name_expenses", "category_name", "description"];
 const searchFieldIncome = ["name_incomes", "category_name", "description"];
 
 const filterFieldExpense = {
-  date: "date_expense",
+  date: "date",
 };
 const filterFieldIncome = {
-  date: "date_income",
+  date: "date",
 };
 </script>
 

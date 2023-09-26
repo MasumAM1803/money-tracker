@@ -22,22 +22,22 @@ class TrackerController extends Controller
 
     public function separatedDate(){}
 
-    public function getDateFilter($dates, $datas, $date_name){
+    public function getDateFilter($dates, $datas){
         $date_filtered = new stdClass;
         $date_filtered->day = [];
         $date_filtered->month = [];
         $date_filtered->year = [];
 
         foreach ($dates as $date) {
-            $newDate = new Carbon($date->$date_name);
-            $date->$date_name = $newDate->format('d-M-Y');
+            $newDate = new Carbon($date->date);
+            $date->date = $newDate->format('d-M-Y');
             $date->day = $newDate->format('d');
             $date->month = $newDate->format('M');
             $date->year = $newDate->format('Y');
 
             foreach ($datas as $data) {
-                $temp_date = new Carbon($data->$date_name);
-                if ($data->$date_name == $date->$date_name) {
+                $temp_date = new Carbon($data->date);
+                if ($data->date == $date->date) {
 
                     if ($date->day == $temp_date->format('d')) {
                         if (!in_array($date->day, $date_filtered->day)) {
@@ -76,7 +76,7 @@ class TrackerController extends Controller
             ->join('detail_expenses AS de', 'e.id', 'de.expense_id')
             ->join('category_expenses AS ce', 'de.category_id', 'ce.id')
             ->where('u.id', $user_id)
-            ->where(DB::raw('YEAR(de.date_expense)'), '>', $five_years_previously)
+            ->where(DB::raw('YEAR(de.date)'), '>', $five_years_previously)
             ->select(
                 'e.*',
                 'u.*',
@@ -84,19 +84,19 @@ class TrackerController extends Controller
                 'de.name AS name_expenses',
                 'de.description AS description',
                 'de.sub_total AS sub_total',
-                'de.date_expense AS date_expense',
+                'de.date AS date',
                 'ce.id AS category_id',
                 'ce.name AS category_name'
             )
-            ->orderBy('de.date_expense', 'DESC')
+            ->orderBy('de.date', 'DESC')
             ->get();
 
         $category_expenses = CategoryExpense::orderBy('name', 'ASC')->get();
 
         // change date_expense format
         foreach ($expenses as $item) {
-            $date = new Carbon($item->date_expense);
-            $item->date_expense = $date->format('d-M-Y');
+            $date = new Carbon($item->date);
+            $item->date = $date->format('d-M-Y');
 
             foreach ($category_expenses as $value) {
                 if ($value->id == $item->category_id) {
@@ -108,11 +108,11 @@ class TrackerController extends Controller
         }
 
 
-        $date_expense = DetailExpense::orderBy('date_expense', 'DESC')
-            ->select('date_expense')
+        $date_expense = DetailExpense::orderBy('date', 'DESC')
+            ->select('date')
             ->get();
 
-        $date_expense_filtered = $this->getDateFilter($date_expense, $expenses, "date_expense");
+        $date_expense_filtered = $this->getDateFilter($date_expense, $expenses);
 
 
         // INCOMES SECTION
@@ -124,7 +124,7 @@ class TrackerController extends Controller
             ->join('detail_incomes AS di', 'i.id', 'di.income_id')
             ->join('category_incomes AS ci', 'di.category_id', 'ci.id')
             ->where('u.id', $user_id)
-            ->where(DB::raw('YEAR(di.date_income)'), '>', $five_years_previously)
+            ->where(DB::raw('YEAR(di.date)'), '>', $five_years_previously)
             ->select(
                 'i.*',
                 'u.*',
@@ -132,19 +132,19 @@ class TrackerController extends Controller
                 'di.name AS name_incomes',
                 'di.description AS description',
                 'di.sub_total AS sub_total',
-                'di.date_income AS date_income',
+                'di.date AS date',
                 'ci.id AS category_id',
                 'ci.name AS category_name'
             )
-            ->orderBy('di.date_income', 'DESC')
+            ->orderBy('di.date', 'DESC')
             ->get();
 
 
         $category_incomes = CategoryIncome::orderBy('name', 'ASC')->get();
 
         foreach ($incomes as $item) {
-            $date = new Carbon($item->date_income);
-            $item->date_income = $date->format('d-M-Y');
+            $date = new Carbon($item->date);
+            $item->date = $date->format('d-M-Y');
 
             foreach ($category_incomes as $value) {
                 if ($value->id == $item->category_id) {
@@ -156,17 +156,17 @@ class TrackerController extends Controller
         }
 
 
-        $date_income = DetailIncome::orderBy('date_income', 'DESC')
-            ->select('date_income')
+        $date_income = DetailIncome::orderBy('date', 'DESC')
+            ->select('date')
             ->get();
 
-        $date_income_filtered = $this->getDateFilter($date_income, $incomes, "date_income");
+        $date_income_filtered = $this->getDateFilter($date_income, $incomes);
 
 
 
         // PROFIT SECTION
-        $expense_data = Expense::where('date_expense', 'LIKE', '%' . $current_year . '%')->where('user_id', $user_id)->get();
-        $income_data = Income::where('date_income', 'LIKE', '%' . $current_year . '%')->where('user_id', $user_id)->get();
+        $expense_data = Expense::where('date', 'LIKE', '%' . $current_year . '%')->where('user_id', $user_id)->get();
+        $income_data = Income::where('date', 'LIKE', '%' . $current_year . '%')->where('user_id', $user_id)->get();
         $total_expense = null;
         $total_income = null;
 
@@ -211,9 +211,9 @@ class TrackerController extends Controller
 
         foreach ($expense_data as $value) {
             $expense_chart = new stdClass;
-            $date = new Carbon($value->date_expense);
-            $value->date_expense = $date->format('M');
-            switch ($value->date_expense) {
+            $date = new Carbon($value->date);
+            $value->date = $date->format('M');
+            switch ($value->date) {
                 case 'Jan':
                     $expense_chart->x = 'Jan';
                     $expense_chart->y = $value->total;
@@ -281,9 +281,9 @@ class TrackerController extends Controller
 
         foreach ($income_data as $value) {
             $income_chart = new stdClass;
-            $date = new Carbon($value->date_income);
-            $value->date_income = $date->format('M');
-            switch ($value->date_income) {
+            $date = new Carbon($value->date);
+            $value->date = $date->format('M');
+            switch ($value->date) {
                 case 'Jan':
                     $income_chart->x = 'Jan';
                     $income_chart->y = $value->total;

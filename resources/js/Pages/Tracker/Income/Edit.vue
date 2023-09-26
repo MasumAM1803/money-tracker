@@ -25,7 +25,7 @@ onMounted(() => {
       form.name = income.value.name;
       form.sub_total = income.value.sub_total;
       form.category_id = income.value.category_id;
-      form.date = income.value.date_income;
+      form.date = income.value.date;
       form.description = income.value.description;
     //   console.log(income);
     })
