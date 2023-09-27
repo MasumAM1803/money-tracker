@@ -1,6 +1,7 @@
 <script setup>
 import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout.vue";
 import Container from "@/Components/Container/Container.vue";
+import CancelButton from "@/Components/Button/CancelButton.vue";
 import VueTailwindDatepicker from "vue-tailwind-datepicker";
 import { Head, useForm } from "@inertiajs/vue3";
 import { ref } from "vue";
@@ -136,7 +137,7 @@ const submit = () => {
           >
             Save
           </button>
-          <!-- <CancelButton /> -->
+          <CancelButton />
         </div>
       </form>
     </div>
