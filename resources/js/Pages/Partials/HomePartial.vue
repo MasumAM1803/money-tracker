@@ -55,7 +55,7 @@ import image3 from "../../../images/home_3.png";
                   >
                   <span
                     class="block mt-1 text-gray-800 dark:hs-tab-active:text-gray-200 dark:text-gray-200"
-                    >You can see your expenses with tables and graphs.</span
+                    >You can see your balance or income easily by looking at the chart.</span
                   >
                 </span>
               </span>
@@ -87,11 +87,11 @@ import image3 from "../../../images/home_3.png";
                 <span class="grow ml-6">
                   <span
                     class="block text-lg font-semibold hs-tab-active:text-blue-600 text-gray-800 dark:hs-tab-active:text-blue-500 dark:text-gray-200"
-                    >Add Data</span
+                    >Detail Expense and Income</span
                   >
                   <span
                     class="block mt-1 text-gray-800 dark:hs-tab-active:text-gray-200 dark:text-gray-200"
-                    >Ease of entering data on your financial expenses.</span
+                    >Ease of entering dataYou can see the details of your expenses and income in your table.</span
                   >
                 </span>
               </span>
