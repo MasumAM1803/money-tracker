@@ -7,7 +7,9 @@ import InputError from "@/Components/Form/Input/InputError.vue";
 import InputLabel from "@/Components/Form/Input/InputLabel.vue";
 import PrimaryButton from "@/Components/Button/PrimaryButton.vue";
 import TextInput from "@/Components/Form/Input/TextInput.vue";
+import InputPassword from "@/Components/Form/Input/InputPassword.vue";
 import { Head, Link, useForm } from "@inertiajs/vue3";
+import { onMounted, ref, watch } from "vue";
 
 defineProps({
   canResetPassword: Boolean,
@@ -20,11 +22,21 @@ const form = useForm({
   remember: false,
 });
 
+let isShow = ref([]);
+
+onMounted(() => {
+  isShow.value = 1;
+});
+
 const submit = () => {
   form.post(route("login"), {
     onFinish: () => form.reset("password"),
   });
 };
+
+function hidePassword(isShow) {
+  this.isShow = isShow;
+}
 </script>
 
 <template>
@@ -62,14 +74,23 @@ const submit = () => {
           <div class="mt-4">
             <InputLabel for="password" value="Password" />
 
-            <TextInput
+            <!-- <TextInput
               id="password"
               type="password"
               class="mt-1 block w-full"
               v-model="form.password"
               required
               autocomplete="current-password"
-            />
+            /> -->
+            <InputPassword :isShow="isShow" @isShow="hidePassword($event)">
+              <input
+                :type="isShow == 1 ? 'password' : 'text'"
+                class="z-20 bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                v-model="form.password"
+                required
+                autocomplete="current-password"
+              />
+            </InputPassword>
 
             <InputError class="mt-2" :message="form.errors.password" />
           </div>
