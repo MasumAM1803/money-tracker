@@ -6,7 +6,7 @@ import InputError from "@/Components/Form/Input/InputError.vue";
 import InputLabel from "@/Components/Form/Input/InputLabel.vue";
 import PrimaryButton from "@/Components/Button/PrimaryButton.vue";
 import TextInput from "@/Components/Form/Input/TextInput.vue";
-import { Head, useForm } from "@inertiajs/vue3";
+import { Head, Link, useForm } from "@inertiajs/vue3";
 
 defineProps({
   status: String,
@@ -36,7 +36,15 @@ const submit = () => {
           Don't fret! Just type in your email and we will send you a code to
           reset your password!
         </p>
-
+        <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">
+          Remember your password?
+          <Link
+            :href="route('login')"
+            class="ml-1 underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+          >
+            Sign in here
+          </Link>
+        </p>
         <div v-if="status" class="mb-4 font-medium text-sm text-green-600">
           {{ status }}
         </div>

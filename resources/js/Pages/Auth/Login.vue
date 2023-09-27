@@ -54,6 +54,20 @@ function hidePassword(isShow) {
         >
           Sign in to your account
         </h1>
+
+        <div class="block mt-4">
+          <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">
+            Don't have an account yet?
+            <Link
+              v-if="canResetPassword"
+              :href="route('register')"
+              class="ml-1 text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+            >
+              Sign up here
+            </Link>
+          </p>
+        </div>
+
         <form @submit.prevent="submit">
           <div>
             <InputLabel for="email" value="Email" />
@@ -72,8 +86,16 @@ function hidePassword(isShow) {
           </div>
 
           <div class="mt-4">
-            <InputLabel for="password" value="Password" />
-
+            <div class="flex justify-between items-center mb-1">
+              <InputLabel for="password" value="Password" />
+              <Link
+                v-if="canResetPassword"
+                :href="route('password.request')"
+                class="text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+              >
+                Forgot your password?
+              </Link>
+            </div>
             <!-- <TextInput
               id="password"
               type="password"
@@ -103,16 +125,16 @@ function hidePassword(isShow) {
           </div>
 
           <div class="flex items-center justify-end mt-4">
-            <Link
+            <!-- <Link
               v-if="canResetPassword"
               :href="route('password.request')"
               class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
             >
               Forgot your password?
-            </Link>
+            </Link> -->
 
             <PrimaryButton
-              class="ml-4"
+              class="w-full text-center"
               :class="{ 'opacity-25': form.processing }"
               :disabled="form.processing"
             >
