@@ -121,8 +121,6 @@ class ExpenseController extends Controller
         }
 
         $detail_expense->delete();
-        // $date_expense = '2014-04';
-        // $expense = Expense::where('date', 'LIKE', '%'.$date.'%')->first();
 
         if (DetailExpense::where('date', 'LIKE', '%' . $date_expense . '%')->exists()) {
             $expense = Expense::where('date', 'LIKE', '%' . $date_expense . '%')->first();
