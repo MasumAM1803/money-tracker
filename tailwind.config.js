@@ -10,6 +10,7 @@ module.exports = {
         './resources/js/**/*.vue',
         'node_modules/preline/dist/*.js',
         './node_modules/flowbite/**/*.js',
+        "./src/**/*.{vue,js,ts,jsx,tsx}",
         './node_modules/vue-tailwind-datepicker/**/*.js'
     ],
 
